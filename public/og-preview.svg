@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none">
+  <rect width="1200" height="630" fill="#0A0A0A" />
+  <circle cx="960" cy="140" r="320" fill="#3B82F6" fill-opacity="0.14" />
+  <circle cx="240" cy="520" r="280" fill="#8B5CF6" fill-opacity="0.1" />
+  <rect x="64" y="64" width="1072" height="502" rx="28" stroke="#27272A" stroke-width="2" fill="#111113" fill-opacity="0.7" />
+  <text x="116" y="156" fill="#3B82F6" font-family="monospace" font-size="22" letter-spacing="4">PORTFOLIO // ROBOTICS &amp; AUTOMATION</text>
+  <text x="116" y="274" fill="#F5F5F5" font-family="sans-serif" font-size="76" font-weight="700">arnav vadhera</text>
+  <text x="116" y="348" fill="#A1A1AA" font-family="sans-serif" font-size="34">Robotics, Embedded Systems, Computer Vision &amp; PLC Automation</text>
+  <text x="116" y="486" fill="#71717A" font-family="monospace" font-size="22">Python · OpenCV · ROS · Gazebo · Webots · Modbus TCP · ESP32-S3</text>
+</svg>
