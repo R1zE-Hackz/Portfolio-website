@@ -125,8 +125,8 @@ Instead of a static hero graphic, the landing console runs a high-DPI (`devicePi
 
 ### 1. Clone the Repository
 ```bash
-git clone [https://github.com/R1zE-Hackz/Portfolio-website-v1.git](https://github.com/R1zE-Hackz/Portfolio-website-v1.git)
-cd Portfolio-website-v1
+git clone [https://github.com/R1zE-Hackz/Portfolio-website-v1.git](https://github.com/R1zE-Hackz/Portfolio-website.git)
+cd Portfolio-website
 ```
 
 ### 2. Install Dependencies
@@ -158,7 +158,7 @@ npm run preview
 
 ### 📬 Connect
 
-[![Portfolio](https://img.shields.io/badge/Website-050505?style=for-the-badge&logo=vercel&logoColor=white)](https://arnav-vadhera-portfolio.vercel.app)
+[![Portfolio](https://img.shields.io/badge/Website-050505?style=for-the-badge&logo=vercel&logoColor=white)](https://https://arnav-vadhera-portfolio.vercel.app/)
 [![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/R1zE-Hackz)
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/YOUR_LINKEDIN_HANDLE)
 
