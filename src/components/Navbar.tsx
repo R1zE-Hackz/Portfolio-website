@@ -92,8 +92,8 @@ export function Navbar({
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
         className={`mx-auto flex items-center justify-between rounded-full border transition-all duration-300 ${
           scrolled
-            ? 'max-w-[820px] border-white/[0.16] bg-[#0B0B0D]/90 px-3.5 py-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.65)] backdrop-blur-2xl'
-            : 'max-w-[980px] border-white/[0.08] bg-[#111113]/75 px-4 py-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-xl sm:px-5'
+            ? 'max-w-[820px] border-white/[0.16] bg-[#0B0B0D]/90 px-3.5 py-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.65)] backdrop-blur-md'
+            : 'max-w-[980px] border-white/[0.08] bg-[#111113]/85 px-4 py-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md sm:px-5'
         }`}
       >
         <a
@@ -202,7 +202,7 @@ export function Navbar({
             animate={{ opacity: 1, y: 0 }}
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: -8 }}
             transition={{ duration: 0.2 }}
-            className="mx-auto mt-2 max-w-[920px] rounded-2xl border border-white/[0.1] bg-[#111113]/95 p-3 backdrop-blur-xl lg:hidden"
+            className="mx-auto mt-2 max-w-[920px] rounded-2xl border border-white/[0.1] bg-[#111113]/95 p-3 backdrop-blur-md lg:hidden"
           >
             <ul className="space-y-1">
               {NAV_ITEMS.map((item) => (

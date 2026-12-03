@@ -32,7 +32,7 @@ export function ProjectMockup({
           autoPlay
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           className="h-full w-full object-cover"
         />
       </div>
@@ -50,6 +50,7 @@ export function ProjectMockup({
             src={imageAsset.src}
             alt={imageAsset.alt}
             loading="lazy"
+            decoding="async"
             className="h-full w-full object-cover"
           />
         </div>

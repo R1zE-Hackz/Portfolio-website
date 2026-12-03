@@ -24,7 +24,7 @@ import { PORTFOLIO_DATA } from '../data/portfolio';
 import { BackgroundParallaxLayer } from './BackgroundParallaxLayer';
 import { MagneticButton } from './MagneticButton';
 
-const WEB3FORMS_ACCESS_KEY = 'YOUR_WEB3FORMS_ACCESS_KEY';
+const WEB3FORMS_ACCESS_KEY: string = '092cb041-6730-4c9c-a501-49ff65cecb3a';
 
 interface EngagementTrack {
   id: string;
@@ -109,10 +109,14 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
   const handleFormSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (WEB3FORMS_ACCESS_KEY === 'YOUR_WEB3FORMS_ACCESS_KEY') {
-      setFormState('error');
-      setFormFeedback(
-        `Web3Forms access key is not configured yet. Please use ${profile.email} or replace WEB3FORMS_ACCESS_KEY in ContactFooter.tsx.`,
-      );
+      const subject = encodeURIComponent(`Portfolio inquiry from ${name}`);
+      const body = encodeURIComponent(`Name: ${name}\nEmail: ${email}\n\n${message}`);
+      window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
+      setFormState('success');
+      setFormFeedback('Opening your mail client with your pre-filled message...');
+      setName('');
+      setEmail('');
+      setMessage('');
       return;
     }
 
@@ -160,7 +164,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
     <footer
       id="contact"
       ref={footerRef}
-      className="relative isolate z-10 bg-black px-6 py-32 text-[#F5F5F7]"
+      className="relative isolate z-10 bg-black px-6 py-32 text-[#F5F5F7] [contain:layout_paint]"
     >
       <BackgroundParallaxLayer word="CONTACT" variant="dark" />
 
@@ -172,13 +176,13 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
 
           <motion.h2
             style={headlineStyle}
-            className="mt-4 max-w-4xl text-apple-hero font-bold text-[#F5F5F7] will-change-transform"
+            className="mt-4 max-w-4xl text-apple-hero font-bold text-[#F5F5F7]"
           >
             Let&apos;s build something together.
           </motion.h2>
 
           {/* Segmented Pill Selector */}
-          <div className="mt-12 inline-flex flex-wrap justify-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.05] p-1.5 backdrop-blur-md">
+          <div className="mt-12 inline-flex flex-wrap justify-center gap-1 rounded-full border border-white/[0.1] bg-[#111113]/95 p-1.5">
             {ENGAGEMENT_TRACKS.map((track) => {
               const isSelected = track.id === selectedTrack;
               return (
@@ -280,7 +284,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
           {/* Minimal Web3Forms Contact Form */}
           <form
             onSubmit={handleFormSubmit}
-            className="mt-12 w-full max-w-xl rounded-3xl border border-white/[0.1] bg-[#111113]/80 p-6 text-left backdrop-blur-md sm:p-8"
+            className="mt-12 w-full max-w-xl rounded-3xl border border-white/[0.1] bg-[#111113]/95 p-6 text-left sm:p-8"
           >
             <div className="mb-4 font-mono text-xs uppercase tracking-widest text-[#A1A1AA]">
               Send a Direct Message

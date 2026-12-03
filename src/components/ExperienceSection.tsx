@@ -50,7 +50,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
   return (
     <section
       id="experience"
-      className="relative isolate bg-[#050505] px-6 py-28 text-[#F5F5F7] md:py-40"
+      className="relative isolate bg-[#050505] px-6 py-28 text-[#F5F5F7] [contain:layout_paint] md:py-40"
     >
       <BackgroundParallaxLayer word="EXPERIENCE" variant="dark" />
 
@@ -73,7 +73,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
           <motion.div
             aria-hidden="true"
             style={progressLineStyle}
-            className="absolute bottom-2 left-2.5 top-2 w-px bg-[#3B82F6] will-change-transform sm:left-3"
+            className="absolute bottom-2 left-2.5 top-2 w-px bg-[#3B82F6] sm:left-3"
           />
 
           <div className="space-y-20">
@@ -88,7 +88,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                 whileInView={{ opacity: 1, y: 0, scale: 1 }}
                 viewport={{ once: true, margin: '-80px' }}
                 transition={{ type: 'spring', stiffness: 160, damping: 26 }}
-                className="group relative rounded-3xl border border-white/[0.08] bg-[#111113] p-7 will-change-transform transition-colors hover:border-white/[0.18] sm:p-9"
+                className="group relative rounded-3xl border border-white/[0.08] bg-[#111113] p-7 transition-colors hover:border-white/[0.18] sm:p-9"
               >
                 <span
                   aria-hidden="true"
@@ -176,7 +176,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                         loading="lazy"
                         className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-apple group-hover:scale-[1.02]"
                       />
-                      <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/85 text-[#F5F5F7] backdrop-blur-md">
+                      <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/95 text-[#F5F5F7]">
                         <Plus className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -242,7 +242,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                           loading="lazy"
                           className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-apple group-hover:scale-[1.02]"
                         />
-                        <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/85 text-[#F5F5F7] backdrop-blur-md">
+                        <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/95 text-[#F5F5F7]">
                           <Plus className="h-3.5 w-3.5" />
                         </span>
                       </div>

@@ -3,12 +3,13 @@ import {
   AnimatePresence,
   motion,
   useMotionValue,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionStyle,
 } from 'framer-motion';
+
+import { usePerformanceMode } from '../hooks/usePerformanceMode';
 
 interface DragOrb {
   id: number;
@@ -28,7 +29,7 @@ const DRAG_GRADIENTS = [
  * Uses GPU-composited transforms and respects prefers-reduced-motion.
  */
 export function AmbientGlow() {
-  const prefersReduced = useReducedMotion();
+  const { prefersReduced, shouldReduceMotion } = usePerformanceMode();
   const [isDragging, setIsDragging] = useState(false);
   const [isIdle, setIsIdle] = useState(true);
   const [dragOrbs, setDragOrbs] = useState<DragOrb[]>([]);
@@ -54,7 +55,7 @@ export function AmbientGlow() {
   const cornerStyle: MotionStyle = prefersReduced ? {} : { x: cornerDriftX, y: cornerDriftY };
 
   useEffect(() => {
-    if (prefersReduced) return;
+    if (shouldReduceMotion) return;
 
     const scheduleIdle = () => {
       if (idleTimerRef.current !== null) {
@@ -126,7 +127,7 @@ export function AmbientGlow() {
       window.removeEventListener('pointercancel', stopDragging);
       window.removeEventListener('blur', stopDragging);
     };
-  }, [prefersReduced, rawX, rawY]);
+  }, [shouldReduceMotion, rawX, rawY]);
 
   return (
     <div
@@ -140,11 +141,11 @@ export function AmbientGlow() {
           background:
             'radial-gradient(ellipse at center, var(--drag-color-1) 0%, var(--drag-color-2) 45%, transparent 72%)',
         }}
-        className="absolute -top-48 left-1/2 h-[540px] w-[920px] rounded-full opacity-60 blur-3xl will-change-transform"
+        className="absolute -top-48 left-1/2 h-[540px] w-[920px] rounded-full opacity-60"
       />
 
       {/* Primary cursor-reactive radial aura (breathes gently when cursor is idle) */}
-      {!prefersReduced && (
+      {!shouldReduceMotion && (
         <>
           <motion.div
             animate={
@@ -159,7 +160,7 @@ export function AmbientGlow() {
                 ? { duration: 4.4, repeat: Infinity, ease: 'easeInOut' }
                 : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute left-0 top-0 h-[640px] w-[640px] rounded-full will-change-transform"
+            className="absolute left-0 top-0 h-[640px] w-[640px] rounded-full"
             style={{
               x,
               y,
@@ -182,7 +183,7 @@ export function AmbientGlow() {
                 ? { duration: 5.2, repeat: Infinity, ease: 'easeInOut' }
                 : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute left-0 top-0 h-[640px] w-[640px] rounded-full blur-2xl will-change-transform"
+            className="absolute left-0 top-0 h-[640px] w-[640px] rounded-full"
             style={{
               x: trailX,
               y: trailY,
@@ -200,7 +201,7 @@ export function AmbientGlow() {
                 animate={{ opacity: 0, scale: 1.45 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.85, ease: 'easeOut' }}
-                className="absolute left-0 top-0 h-[360px] w-[360px] rounded-full blur-2xl will-change-transform"
+                className="absolute left-0 top-0 h-[360px] w-[360px] rounded-full"
                 style={{
                   x: orb.x,
                   y: orb.y,

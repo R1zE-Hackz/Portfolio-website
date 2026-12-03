@@ -61,7 +61,7 @@ export function MagneticButton({
       onMouseLeave={handleMouseLeave}
       style={motionStyle}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-      className="inline-flex will-change-transform"
+      className="inline-flex"
     >
       {as === 'a' ? (
         <a

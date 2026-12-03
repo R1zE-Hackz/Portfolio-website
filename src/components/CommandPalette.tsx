@@ -219,7 +219,7 @@ export function CommandPalette({
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.14] bg-[#111113]/95 text-[#F5F5F7] shadow-[0_32px_96px_rgba(0,0,0,0.75)] backdrop-blur-2xl"
+            className="w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.14] bg-[#111113]/95 text-[#F5F5F7] shadow-[0_32px_96px_rgba(0,0,0,0.75)]"
           >
             {/* Search Input */}
             <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4">

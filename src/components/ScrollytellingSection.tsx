@@ -172,7 +172,7 @@ export function ScrollytellingSection() {
 
   if (prefersReduced) {
     return (
-      <section id="story" className="relative bg-black px-4 py-24 text-white sm:px-6">
+      <section id="story" className="relative bg-black px-4 py-24 text-white [contain:layout_paint] sm:px-6">
         <div className="mx-auto max-w-canvas space-y-16">
           {STORY_BEATS.map((beat) => (
             <div key={beat.id} className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
@@ -201,7 +201,7 @@ export function ScrollytellingSection() {
     <section
       id="story"
       ref={containerRef}
-      className="relative h-[320vh] overflow-x-clip bg-black text-white"
+      className="relative h-[320vh] overflow-x-clip bg-black text-white [contain:layout_paint]"
     >
       <div className="sticky top-0 flex h-screen flex-col items-center justify-center px-4 py-20 sm:px-6">
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import {
   motion,
   useMotionValue,
@@ -12,6 +12,9 @@ export function CustomCursor() {
   const [isFinePointer, setIsFinePointer] = useState(false);
   const [cursorLabel, setCursorLabel] = useState<string>('');
   const [isVisible, setIsVisible] = useState(false);
+
+  const visibleRef = useRef(false);
+  const labelRef = useRef('');
 
   const rawX = useMotionValue(-100);
   const rawY = useMotionValue(-100);
@@ -34,28 +37,43 @@ export function CustomCursor() {
     const handleMouseMove = (e: MouseEvent) => {
       rawX.set(e.clientX);
       rawY.set(e.clientY);
-      setIsVisible(true);
+      if (!visibleRef.current) {
+        visibleRef.current = true;
+        setIsVisible(true);
+      }
     };
 
     const handleMouseOver = (e: MouseEvent) => {
       const target = e.target as HTMLElement | null;
       const el = target?.closest<HTMLElement>('[data-cursor]');
-      setCursorLabel(el?.getAttribute('data-cursor') ?? '');
+      const nextLabel = el?.getAttribute('data-cursor') ?? '';
+      if (nextLabel !== labelRef.current) {
+        labelRef.current = nextLabel;
+        setCursorLabel(nextLabel);
+      }
     };
 
     const handleMouseLeave = () => {
-      setIsVisible(false);
-      setCursorLabel('');
+      if (visibleRef.current) {
+        visibleRef.current = false;
+        setIsVisible(false);
+      }
+      if (labelRef.current !== '') {
+        labelRef.current = '';
+        setCursorLabel('');
+      }
     };
 
     window.addEventListener('mousemove', handleMouseMove, { passive: true });
     document.addEventListener('mouseover', handleMouseOver, { passive: true });
     document.addEventListener('mouseleave', handleMouseLeave);
+    window.addEventListener('blur', handleMouseLeave);
 
     return () => {
       window.removeEventListener('mousemove', handleMouseMove);
       document.removeEventListener('mouseover', handleMouseOver);
       document.removeEventListener('mouseleave', handleMouseLeave);
+      window.removeEventListener('blur', handleMouseLeave);
     };
   }, [isFinePointer, prefersReduced, rawX, rawY]);
 
@@ -77,15 +95,14 @@ export function CustomCursor() {
       aria-hidden="true"
       style={cursorStyle}
       animate={{
-        width: hasLabel ? 'auto' : 14,
-        height: hasLabel ? 30 : 14,
-        opacity: isVisible ? 1 : 0,
+        scale: hasLabel ? 1 : 0.95,
+        opacity: 1,
       }}
       transition={{ type: 'spring', stiffness: 450, damping: 32 }}
       className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full will-change-transform ${
         hasLabel
-          ? 'bg-[#F5F5F7] px-3 text-[11px] font-semibold tracking-wide text-[#050505] shadow-[0_6px_20px_rgba(0,0,0,0.35)]'
-          : 'border border-white/60 bg-[#3B82F6]/30 backdrop-blur-[1px]'
+          ? 'h-[30px] bg-[#F5F5F7] px-3 text-[11px] font-semibold tracking-wide text-[#050505] shadow-[0_6px_20px_rgba(0,0,0,0.35)]'
+          : 'h-3.5 w-3.5 border border-white/60 bg-[#3B82F6]/35'
       }`}
     >
       {hasLabel && <span>{cursorLabel}</span>}

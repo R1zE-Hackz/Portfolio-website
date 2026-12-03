@@ -92,14 +92,19 @@ export function FeatureTicker() {
     <section
       id="capabilities"
       ref={sectionRef}
-      className="relative overflow-x-clip bg-[#F5F5F7] px-4 py-28 text-[#1D1D1F] sm:px-6 sm:py-36"
+      className="relative overflow-x-clip bg-[#F5F5F7] px-4 py-28 text-[#1D1D1F] [contain:layout_paint] sm:px-6 sm:py-36"
     >
       {/* Background Parallax Accent */}
       <Parallax
         offset={-120}
         className="pointer-events-none absolute left-1/2 top-24 -translate-x-1/2"
       >
-        <div className="h-[360px] w-[720px] rounded-full bg-[#3B82F6]/[0.07] blur-[100px]" />
+        <div
+          className="h-[360px] w-[720px] rounded-full"
+          style={{
+            background: 'radial-gradient(ellipse at center, rgba(59,130,246,0.09) 0%, transparent 70%)',
+          }}
+        />
       </Parallax>
 
       <div className="relative z-10 mx-auto max-w-canvas text-center">
@@ -125,7 +130,7 @@ export function FeatureTicker() {
 
                 return (
                   <li key={item.label}>
-                    <motion.div style={rowStyle} className="will-change-transform">
+                    <motion.div style={rowStyle}>
                       <button
                         type="button"
                         onClick={() => setActiveIndex(idx)}
@@ -143,7 +148,6 @@ export function FeatureTicker() {
                                 }
                           }
                           transition={{ type: 'spring', stiffness: 280, damping: 24 }}
-                          className="will-change-transform"
                         >
                           <div
                             className={`text-2xl font-bold tracking-tight sm:text-4xl ${

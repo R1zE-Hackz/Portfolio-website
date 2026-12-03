@@ -53,7 +53,7 @@ export function SkillsSection() {
     <section
       id="capabilities"
       ref={sectionRef}
-      className="relative isolate overflow-hidden bg-[#F5F5F7] py-28 text-[#1D1D1F] md:py-40"
+      className="relative isolate overflow-hidden bg-[#F5F5F7] py-28 text-[#1D1D1F] [contain:layout_paint] md:py-40"
     >
       <BackgroundParallaxLayer word="SKILLS" variant="light" horizontal />
 
@@ -83,14 +83,14 @@ export function SkillsSection() {
 
             <motion.div
               style={rowStyles[rowIdx]}
-              className="flex flex-wrap gap-3 px-6 lg:flex-nowrap lg:px-12 will-change-transform"
+              className="flex flex-wrap gap-3 px-6 lg:flex-nowrap lg:px-12"
             >
               {items.map((skill) => (
                 <motion.div
                   key={skill.name}
                   whileHover={prefersReduced ? undefined : { y: -4, scale: 1.02 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 24 }}
-                  className="group flex shrink-0 items-center gap-3 rounded-2xl border border-black/[0.06] bg-white px-5 py-3.5 shadow-[0_6px_20px_rgba(0,0,0,0.04)] transition-colors hover:border-[#0071E3]/40 will-change-transform"
+                  className="group flex shrink-0 items-center gap-3 rounded-2xl border border-black/[0.06] bg-white px-5 py-3.5 shadow-[0_6px_20px_rgba(0,0,0,0.04)] transition-colors hover:border-[#0071E3]/40"
                 >
                   <span className="h-2 w-2 rounded-full bg-[#0071E3] opacity-70 transition-opacity group-hover:opacity-100" />
                   <span className="text-sm font-semibold text-[#1D1D1F]">{skill.name}</span>

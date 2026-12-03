@@ -52,6 +52,7 @@ export function ParallaxImage({
         src={src}
         alt={alt}
         loading="lazy"
+        decoding="async"
         style={imgStyle}
         className={`h-full w-full object-cover ${objectPositionClassName} ${
           prefersReduced ? '' : 'scale-[1.28]'

@@ -202,7 +202,7 @@ export function ProjectsSection({
   return (
     <section
       id="work"
-      className="relative isolate bg-white py-28 text-[#1D1D1F] md:py-40"
+      className="relative isolate bg-white py-28 text-[#1D1D1F] [contain:layout_paint] md:py-40"
     >
       <BackgroundParallaxLayer word="WORK" variant="light" />
 

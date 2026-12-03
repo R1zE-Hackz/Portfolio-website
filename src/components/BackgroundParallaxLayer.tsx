@@ -1,12 +1,12 @@
 import { useRef } from 'react';
 import {
   motion,
-  useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionStyle,
 } from 'framer-motion';
+import { usePerformanceMode } from '../hooks/usePerformanceMode';
 
 interface BackgroundParallaxLayerProps {
   word: string;
@@ -28,7 +28,7 @@ export function BackgroundParallaxLayer({
   horizontal = false,
 }: BackgroundParallaxLayerProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
+  const { shouldReduceMotion } = usePerformanceMode();
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -40,8 +40,8 @@ export function BackgroundParallaxLayer({
   const x = useTransform(smoothProgress, [0, 1], [-120, 120]);
   const glowY = useTransform(smoothProgress, [0, 1], [100, -100]);
 
-  const wordStyle: MotionStyle = prefersReduced ? {} : horizontal ? { x } : { y };
-  const glowStyle: MotionStyle = prefersReduced ? {} : { y: glowY };
+  const wordStyle: MotionStyle = shouldReduceMotion ? {} : horizontal ? { x } : { y };
+  const glowStyle: MotionStyle = shouldReduceMotion ? {} : { y: glowY };
 
   const textColor =
     variant === 'light' ? 'text-black opacity-[0.035]' : 'text-white opacity-[0.035]';
@@ -55,14 +55,14 @@ export function BackgroundParallaxLayer({
       <motion.div
         style={{
           ...glowStyle,
-          background: `radial-gradient(circle, ${glowColor} 0%, transparent 70%)`,
+          background: `radial-gradient(ellipse at center, ${glowColor} 0%, transparent 70%)`,
         }}
-        className="absolute left-1/2 top-1/3 h-[520px] w-[820px] -translate-x-1/2 rounded-full blur-3xl will-change-transform"
+        className="absolute left-1/2 top-1/3 h-[520px] w-[820px] -translate-x-1/2 rounded-full"
       />
 
       <motion.div
         style={wordStyle}
-        className={`flex h-full w-full items-center justify-center select-none font-bold uppercase tracking-tighter text-[16vw] leading-none ${textColor} will-change-transform`}
+        className={`flex h-full w-full items-center justify-center select-none font-bold uppercase tracking-tighter text-[16vw] leading-none ${textColor}`}
       >
         {word}
       </motion.div>

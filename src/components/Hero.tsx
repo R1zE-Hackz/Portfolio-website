@@ -10,6 +10,7 @@ import {
 } from 'framer-motion';
 import { ArrowDown, FileDown } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
+import { usePerformanceMode } from '../hooks/usePerformanceMode';
 import { BackgroundParallaxLayer } from './BackgroundParallaxLayer';
 import { MagneticButton } from './MagneticButton';
 import { SystemsMatrixConsole } from './SystemsMatrixConsole';
@@ -47,7 +48,7 @@ interface HeroProps {
 export function Hero({ onOpenResume }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
   const tiltRef = useRef<HTMLDivElement>(null);
-  const prefersReduced = useReducedMotion();
+  const { prefersReduced, shouldReduceMotion } = usePerformanceMode();
   const { profile } = PORTFOLIO_DATA;
 
   const { scrollYProgress } = useScroll({
@@ -71,7 +72,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (
-      prefersReduced ||
+      shouldReduceMotion ||
       !tiltRef.current ||
       (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches)
     ) {
@@ -91,7 +92,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
   const textStyle: MotionStyle = prefersReduced ? {} : { y: textY, opacity: textOpacity };
   const frameStyle: MotionStyle = prefersReduced ? {} : { y: frameY, scale: frameScale };
-  const tiltStyle: MotionStyle = prefersReduced
+  const tiltStyle: MotionStyle = shouldReduceMotion
     ? {}
     : { rotateX, rotateY, transformPerspective: 1000 };
 
@@ -104,15 +105,15 @@ export function Hero({ onOpenResume }: HeroProps) {
     <section
       id="top"
       ref={heroRef}
-      className="relative isolate flex min-h-screen flex-col justify-center bg-[#050505] px-4 pb-24 pt-28 sm:px-6"
+      className="relative isolate flex min-h-screen flex-col justify-center bg-[#050505] px-4 pb-24 pt-28 [contain:layout_paint] sm:px-6"
     >
       <BackgroundParallaxLayer word="ROBOTICS" variant="dark" />
 
       {/* Clean 2-zone vertical layout with strict gap-12 spacing */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-12 text-center">
         {/* Zone 1: Grouped Text & CTAs */}
-        <motion.div style={textStyle} className="flex flex-col items-center will-change-transform">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-4 py-1.5 backdrop-blur-md">
+        <motion.div style={textStyle} className="flex flex-col items-center">
+          <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-white/[0.1] bg-[#111113]/95 px-4 py-1.5">
             <span className="relative flex h-2 w-2">
               {!prefersReduced && (
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -162,13 +163,13 @@ export function Hero({ onOpenResume }: HeroProps) {
         </motion.div>
 
         {/* Zone 2: Framed Engineering Lab Visual (Non-Project) */}
-        <motion.div style={frameStyle} className="w-full max-w-4xl will-change-transform">
+        <motion.div style={frameStyle} className="w-full max-w-4xl">
           <motion.div
             ref={tiltRef}
             onMouseMove={handleMouseMove}
             onMouseLeave={handleMouseLeave}
             style={tiltStyle}
-            className="overflow-hidden rounded-3xl border border-white/[0.1] bg-[#111113]/95 p-4 shadow-[0_32px_96px_rgba(0,0,0,0.7)] will-change-transform sm:p-6"
+            className="overflow-hidden rounded-3xl border border-white/[0.1] bg-[#111113]/95 p-4 shadow-[0_32px_96px_rgba(0,0,0,0.7)] sm:p-6"
           >
             <SystemsMatrixConsole />
           </motion.div>

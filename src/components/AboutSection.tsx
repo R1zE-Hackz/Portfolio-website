@@ -68,7 +68,7 @@ function BeatTextLayer({
       style={style}
       className={`absolute inset-x-0 top-0 flex flex-col justify-center ${
         isActive ? 'pointer-events-auto' : 'pointer-events-none'
-      } will-change-transform`}
+      }`}
     >
       <span className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
         {beat.eyebrow}
@@ -94,11 +94,13 @@ function BeatVisualLayer({
   return (
     <motion.div
       style={style}
-      className="absolute inset-0 overflow-hidden rounded-3xl border border-white/[0.12] bg-[#111113] shadow-[0_32px_96px_rgba(0,0,0,0.85)] will-change-transform"
+      className="absolute inset-0 overflow-hidden rounded-3xl border border-white/[0.12] bg-[#111113] shadow-[0_32px_96px_rgba(0,0,0,0.85)]"
     >
       <img
         src={beat.imageSrc}
         alt={beat.imageAlt}
+        loading="lazy"
+        decoding="async"
         className="h-full w-full object-cover"
       />
     </motion.div>
@@ -126,7 +128,7 @@ export function AboutSection() {
     return (
       <section
         id="about"
-        className="relative isolate bg-black px-6 py-28 text-[#F5F5F7] md:py-40"
+        className="relative isolate bg-black px-6 py-28 text-[#F5F5F7] [contain:layout_paint] md:py-40"
       >
         <div className="mx-auto max-w-7xl space-y-16">
           <div>
@@ -163,7 +165,7 @@ export function AboutSection() {
     <section
       id="about"
       ref={containerRef}
-      className="relative isolate h-[300vh] bg-black text-[#F5F5F7]"
+      className="relative isolate h-[300vh] bg-black text-[#F5F5F7] [contain:layout_paint]"
     >
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <BackgroundParallaxLayer word="ABOUT" variant="dark" />
