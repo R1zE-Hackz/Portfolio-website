@@ -13,7 +13,7 @@
 
 <!-- Primary Live & Repo Badges -->
 <p>
-  <a href="https://arnav-vadhera-portfolio.vercel.app" target="_blank">
+  <a href="https://arnav-vadhera-portfolio.vercel.app/" target="_blank">
     <img src="https://img.shields.io/badge/Live_Demo-000000?style=for-the-badge&logo=vercel&logoColor=white" alt="Live Demo" />
   </a>
   <a href="https://github.com/R1zE-Hackz/Portfolio-website-v1/commits/main">
