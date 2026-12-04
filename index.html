@@ -1,48 +1,73 @@
 <!doctype html>
 <html lang="en" data-theme="dark">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta
-      name="description"
-      content="arnav vadhera — Robotics & Automation Engineer building computer vision pipelines, autonomous multi-robot fleets, PLC logic, and embedded systems."
-    />
-    <meta property="og:type" content="website" />
-    <meta property="og:title" content="arnav vadhera — Robotics & Automation Engineer" />
-    <meta
-      property="og:description"
-      content="Robotics & Automation engineer building computer vision pipelines, autonomous multi-robot fleets, PLC supervisory logic, and real-time embedded hardware."
-    />
-    <meta property="og:image" content="/og-preview.png" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="arnav vadhera — Robotics & Automation Engineer" />
-    <meta
-      name="twitter:description"
-      content="Robotics & Automation engineer building computer vision pipelines, autonomous multi-robot fleets, PLC supervisory logic, and real-time embedded hardware."
-    />
-    <meta name="twitter:image" content="/og-preview.png" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>arnav vadhera — Robotics &amp; Automation Engineer</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
-    />
-    <script>
-      (function () {
-        try {
-          var stored = localStorage.getItem('portfolio-v2-theme');
-          var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
-          document.documentElement.setAttribute('data-theme', theme);
-        } catch (e) {
-          document.documentElement.setAttribute('data-theme', 'dark');
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arnav Vadhera — Robotics &amp; Automation Engineer</title>
+  <meta name="description"
+    content="Arnav Vadhera — Robotics & Automation Engineer building computer vision pipelines, autonomous multi-robot fleets, PLC logic, and embedded systems." />
+  <meta name="author" content="Arnav Vadhera" />
+  <link rel="canonical" href="https://arnav-vadhera-portfolio.vercel.app/" />
+
+  <!-- Open Graph / LinkedIn / WhatsApp -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://arnav-vadhera-portfolio.vercel.app/" />
+  <meta property="og:site_name" content="Arnav Vadhera" />
+  <meta property="og:title" content="Arnav Vadhera — Robotics & Automation Engineer" />
+  <meta property="og:description"
+    content="Robotics & Automation engineer building computer vision pipelines, autonomous multi-robot fleets, PLC supervisory logic, and real-time embedded hardware." />
+  <meta property="og:image" content="https://arnav-vadhera-portfolio.vercel.app/og-preview.png" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Arnav Vadhera — Robotics & Automation Engineer" />
+  <meta name="twitter:description"
+    content="Robotics & Automation engineer building computer vision pipelines, autonomous multi-robot fleets, PLC supervisory logic, and real-time embedded hardware." />
+  <meta name="twitter:image" content="https://arnav-vadhera-portfolio.vercel.app/og-preview.png" />
+
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+  <!-- Structured Data for Google Entity & Name Ranking -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfilePage",
+        "mainEntity": {
+          "@type": "Person",
+          "name": "Arnav Vadhera",
+          "url": "https://arnav-vadhera-portfolio.vercel.app/",
+          "jobTitle": "Robotics & Automation Engineer",
+          "description": "Robotics & Automation Engineer building computer vision pipelines, autonomous multi-robot fleets, PLC logic, and embedded systems.",
+          "sameAs": [
+            "https://github.com/R1zE-Hackz",
+            "https://www.linkedin.com/in/arnav-vadhera/"
+          ]
         }
-      })();
+      }
     </script>
-  </head>
-  <body class="bg-[#0A0A0A] text-[#F5F5F5] antialiased selection:bg-[#3B82F6]/25 selection:text-white">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
-  </body>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+    rel="stylesheet" />
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem('portfolio-v2-theme');
+        var theme = stored === 'light' || stored === 'dark' ? stored : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+</head>
+
+<body class="bg-[#0A0A0A] text-[#F5F5F5] antialiased selection:bg-[#3B82F6]/25 selection:text-white">
+  <div id="root"></div>
+  <script type="module" src="/src/main.tsx"></script>
+</body>
+
 </html>
