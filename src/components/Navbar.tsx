@@ -99,7 +99,7 @@ export function Navbar({
 
   return (
     <header
-      className={`liquid-glass sticky top-0 z-50 w-full border-x-0 border-t-0 transition-all duration-300 ${
+      className={`liquid-glass fixed inset-x-0 top-0 z-50 w-full border-x-0 border-t-0 transition-all duration-300 ${
         scrolled ? 'py-2' : 'py-3'
       }`}
     >

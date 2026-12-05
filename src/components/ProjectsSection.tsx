@@ -61,7 +61,7 @@ function ProjectCard({
       tabIndex={0}
       role="button"
       aria-label={`Open technical case study for ${project.title}`}
-      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-[var(--project-card-border)] bg-[var(--project-card-bg)] p-7 shadow-[0_12px_36px_rgba(0,0,0,0.08)] transition-colors hover:border-[#3B82F6]/35 sm:p-9 ${
+      className={`spring-card group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-[var(--project-card-border)] bg-[var(--project-card-bg)] p-7 shadow-[0_12px_36px_rgba(0,0,0,0.08)] hover:border-[#3B82F6]/35 sm:p-9 ${
         horizontal ? 'w-[540px] shrink-0' : 'w-full'
       }`}
     >
@@ -370,7 +370,7 @@ export function ProjectsSection({
                   exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
                   transition={{ type: 'spring', stiffness: 260, damping: 28 }}
                   onClick={(e) => e.stopPropagation()}
-                  className="liquid-glass relative mx-auto my-auto max-h-[88vh] w-[92vw] max-w-5xl overflow-y-auto overscroll-contain rounded-2xl p-6 text-[var(--glass-text-primary)] shadow-2xl sm:p-8"
+                  className="spring-modal liquid-glass relative mx-auto my-auto max-h-[88vh] w-[92vw] max-w-5xl overflow-y-auto overscroll-contain rounded-2xl p-6 text-[var(--glass-text-primary)] shadow-2xl sm:p-8"
                 >
                   {/* Modal Header */}
                   <div className="flex items-start justify-between gap-4">

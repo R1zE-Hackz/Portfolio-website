@@ -127,7 +127,7 @@ export function Hero({ onOpenResume }: HeroProps) {
     <section
       id="top"
       ref={heroRef}
-      className="relative isolate flex min-h-[calc(100vh-3.5rem)] flex-col justify-center bg-[#050505] px-4 pb-24 pt-16 [contain:layout_paint] sm:px-6 sm:pt-20"
+      className="relative isolate flex min-h-[calc(100vh-3.5rem)] flex-col justify-center bg-[#050505] px-4 pb-24 pt-12 [contain:layout_paint] sm:px-6 sm:pt-16"
     >
       {/* Subtle ambient radial gradient spot for glass depth */}
       <div

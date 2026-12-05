@@ -5,6 +5,8 @@
 :root,
 [data-theme='dark'] {
   color-scheme: dark;
+  --ease-spring: cubic-bezier(0.34, 1.32, 0.64, 1);
+  --ease-damped: cubic-bezier(0.22, 1, 0.36, 1);
   --cream-primary: #eae6df;
   --cream-elevated: #f3efe6;
   --glass-text-primary: #eae6df;
@@ -69,12 +71,14 @@ html {
   background-color: #050505;
   color: #eae6df;
   overflow-x: clip;
+  overscroll-behavior: none;
   scroll-behavior: smooth;
 }
 
 body {
   min-height: 100vh;
   overflow-x: clip;
+  overscroll-behavior: none;
   background-color: #050505;
   color: #eae6df;
 }
@@ -216,6 +220,41 @@ body {
 
 [data-theme='light'] .glass-pill:hover {
   background-color: rgba(24, 24, 27, 0.08) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes spring-pop-in {
+    0% {
+      opacity: 0;
+      transform: translateY(10px) scale(0.97);
+    }
+    100% {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  .spring-modal {
+    animation: spring-pop-in 280ms var(--ease-spring) both;
+  }
+
+  .spring-card,
+  .glass-pill {
+    transition:
+      transform 260ms cubic-bezier(0.34, 1.42, 0.64, 1),
+      border-color 200ms ease,
+      background-color 200ms ease;
+  }
+
+  .spring-card:hover,
+  .glass-pill:hover {
+    transform: translateY(-2px);
+  }
+
+  .spring-card:active,
+  .glass-pill:active {
+    transform: scale(0.985);
+  }
 }
 
 /* Vertical ticker top/bottom fade mask */
