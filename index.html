@@ -28,24 +28,34 @@
 
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <!-- Structured Data for Google Entity & Name Ranking -->
+  <!-- Structured Data for Google Site Name & Entity Ranking -->
   <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "ProfilePage",
-        "mainEntity": {
-          "@type": "Person",
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "WebSite",
           "name": "Arnav Vadhera",
-          "url": "https://arnav-vadhera-portfolio.vercel.app/",
-          "jobTitle": "Robotics & Automation Engineer",
-          "description": "Robotics & Automation Engineer building computer vision pipelines, autonomous multi-robot fleets, PLC logic, and embedded systems.",
-          "sameAs": [
-            "https://github.com/R1zE-Hackz",
-            "https://www.linkedin.com/in/arnav-vadhera/"
-          ]
+          "url": "https://arnav-vadhera-portfolio.vercel.app/"
+        },
+        {
+          "@type": "ProfilePage",
+          "mainEntity": {
+            "@type": "Person",
+            "name": "Arnav Vadhera",
+            "url": "https://arnav-vadhera-portfolio.vercel.app/",
+            "jobTitle": "Robotics & Automation Engineer",
+            "description": "Robotics & Automation Engineer building computer vision pipelines, autonomous multi-robot fleets, PLC logic, and embedded systems.",
+            "sameAs": [
+              "https://github.com/R1zE-Hackz",
+              "https://www.linkedin.com/in/arnav-vadhera/",
+              "https://www.kaggle.com/arnavvadhera"
+            ]
+          }
         }
-      }
-    </script>
+      ]
+    }
+  </script>
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
