@@ -1,22 +1,59 @@
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import {
   motion,
-  useMotionValue,
   useReducedMotion,
   useScroll,
   useSpring,
   useTransform,
   type MotionStyle,
 } from 'framer-motion';
-import { ArrowDown, FileDown } from 'lucide-react';
+import {
+  ArrowDown,
+  ArrowUpRight,
+  Check,
+  Copy,
+  FileDown,
+  Github,
+  Linkedin,
+  MapPin,
+} from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { usePerformanceMode } from '../hooks/usePerformanceMode';
-import { BackgroundParallaxLayer } from './BackgroundParallaxLayer';
 import { MagneticButton } from './MagneticButton';
-import { SystemsMatrixConsole } from './SystemsMatrixConsole';
 
 const EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 const PARALLAX_SPRING = { stiffness: 85, damping: 26, mass: 0.4 };
+
+interface EngineeringDomain {
+  eyebrow: string;
+  title: string;
+  description: string;
+  stack: string;
+}
+
+const CORE_DOMAINS: EngineeringDomain[] = [
+  {
+    eyebrow: '01 // PERCEPTION',
+    title: 'Computer Vision & Geometry',
+    description:
+      'Real-time visual tracking, calibration, and projective geometry verification.',
+    stack: 'Python · OpenCV · C++',
+  },
+  {
+    eyebrow: '02 // AUTONOMY',
+    title: 'Multi-Robot Fleet Control',
+    description:
+      'Distributed path planning, obstacle avoidance, and simulation testing.',
+    stack: 'ROS · Gazebo · Webots',
+  },
+  {
+    eyebrow: '03 // HARDWARE & PLC',
+    title: 'Industrial & Embedded Systems',
+    description:
+      'Deterministic supervisory logic and low-latency motor actuation.',
+    stack: 'PLC · Modbus TCP · ESP32-S3',
+  },
+];
 
 function HeroMaskLine({
   children,
@@ -47,9 +84,9 @@ interface HeroProps {
 
 export function Hero({ onOpenResume }: HeroProps) {
   const heroRef = useRef<HTMLElement>(null);
-  const tiltRef = useRef<HTMLDivElement>(null);
-  const { prefersReduced, shouldReduceMotion } = usePerformanceMode();
-  const { profile } = PORTFOLIO_DATA;
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const { prefersReduced } = usePerformanceMode();
+  const { profile, socials } = PORTFOLIO_DATA;
 
   const { scrollYProgress } = useScroll({
     target: heroRef,
@@ -57,49 +94,34 @@ export function Hero({ onOpenResume }: HeroProps) {
   });
   const smoothProgress = useSpring(scrollYProgress, PARALLAX_SPRING);
 
-  // Unified text block lifts cleanly without colliding with visual frame below
+  // Unified text block lifts cleanly without colliding with domains grid below
   const textY = useTransform(smoothProgress, [0, 1], [0, -70]);
   const textOpacity = useTransform(smoothProgress, [0, 0.75], [1, 0.2]);
 
-  // Visual frame shifts slower and scales gently
-  const frameY = useTransform(smoothProgress, [0, 1], [0, 40]);
-  const frameScale = useTransform(smoothProgress, [0, 1], [1, 1.06]);
-
-  const rawRotateX = useMotionValue(0);
-  const rawRotateY = useMotionValue(0);
-  const rotateX = useSpring(rawRotateX, { stiffness: 200, damping: 24 });
-  const rotateY = useSpring(rawRotateY, { stiffness: 200, damping: 24 });
-
-  const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (
-      shouldReduceMotion ||
-      !tiltRef.current ||
-      (typeof window !== 'undefined' && !window.matchMedia('(pointer: fine)').matches)
-    ) {
-      return;
-    }
-    const rect = tiltRef.current.getBoundingClientRect();
-    const px = (e.clientX - rect.left) / rect.width - 0.5;
-    const py = (e.clientY - rect.top) / rect.height - 0.5;
-    rawRotateY.set(px * 7);
-    rawRotateX.set(-py * 7);
-  };
-
-  const handleMouseLeave = () => {
-    rawRotateX.set(0);
-    rawRotateY.set(0);
-  };
-
   const textStyle: MotionStyle = prefersReduced ? {} : { y: textY, opacity: textOpacity };
-  const frameStyle: MotionStyle = prefersReduced ? {} : { y: frameY, scale: frameScale };
-  const tiltStyle: MotionStyle = shouldReduceMotion
-    ? {}
-    : { rotateX, rotateY, transformPerspective: 1000 };
 
   const scrollToAbout = () => {
     const target = document.querySelector<HTMLElement>('#about');
     target?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
   };
+
+  const scrollToProjects = () => {
+    const target = document.querySelector<HTMLElement>('#work');
+    target?.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth' });
+  };
+
+  const handleCopyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(profile.email);
+      setCopiedEmail(true);
+      window.setTimeout(() => setCopiedEmail(false), 2000);
+    } catch {
+      // Clipboard API unavailable
+    }
+  };
+
+  const githubLink = socials.find((s) => s.icon === 'github');
+  const linkedinLink = socials.find((s) => s.icon === 'linkedin');
 
   return (
     <section
@@ -107,25 +129,11 @@ export function Hero({ onOpenResume }: HeroProps) {
       ref={heroRef}
       className="relative isolate flex min-h-screen flex-col justify-center bg-[#050505] px-4 pb-24 pt-28 [contain:layout_paint] sm:px-6"
     >
-      <BackgroundParallaxLayer word="ROBOTICS" variant="dark" />
-
       {/* Clean 2-zone vertical layout with strict gap-12 spacing */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-12 text-center">
-        {/* Zone 1: Grouped Text & CTAs */}
+        {/* Zone 1: Open Hero Text, CTAs & Horizontal Metadata Row */}
         <motion.div style={textStyle} className="flex flex-col items-center">
-          <div className="inline-flex flex-wrap items-center justify-center gap-2.5 rounded-full border border-white/[0.1] bg-[#111113]/95 px-4 py-1.5">
-            <span className="relative flex h-2 w-2">
-              {!prefersReduced && (
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-              )}
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-            </span>
-            <span className="font-mono text-[11px] tracking-wide text-[#A1A1AA]">
-              {profile.availability}
-            </span>
-          </div>
-
-          <h1 className="mt-6 max-w-5xl text-apple-hero font-bold text-[#EAE6DF]">
+          <h1 className="max-w-5xl text-apple-hero font-bold text-[#EAE6DF]">
             <HeroMaskLine delay={0.06}>
               <span>{profile.name} —</span>
             </HeroMaskLine>
@@ -140,7 +148,9 @@ export function Hero({ onOpenResume }: HeroProps) {
           </h1>
 
           <p className="mt-6 max-w-2xl text-apple-lead font-normal text-[#A1A1AA]">
-            {profile.bio}
+            I design and ship end-to-end robotics systems—from OpenCV perception and multi-robot
+            ROS/Gazebo fleets down to deterministic PLC logic and ESP32-S3 actuator control. Every
+            build is engineered to bridge simulation with reliable, real-world physical execution.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -160,20 +170,112 @@ export function Hero({ onOpenResume }: HeroProps) {
               <span data-cursor="Open">Resume PDF</span>
             </MagneticButton>
           </div>
+
+          {/* Single clean horizontal metadata row below CTAs */}
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-4 gap-y-2.5 text-xs text-neutral-400">
+            <span className="inline-flex items-center gap-1.5 text-neutral-300">
+              <MapPin className="h-3.5 w-3.5 text-neutral-500" />
+              <span>Pune / New Delhi, India</span>
+            </span>
+
+            <span aria-hidden="true" className="hidden h-3 w-px bg-white/10 sm:inline-block" />
+
+            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111113] px-3 py-1">
+              <span className="relative flex h-2 w-2">
+                {!prefersReduced && (
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                )}
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span className="font-mono text-[11px] tracking-wide text-neutral-300">
+                {profile.availability}
+              </span>
+            </span>
+
+            <span aria-hidden="true" className="hidden h-3 w-px bg-white/10 sm:inline-block" />
+
+            <div className="flex items-center gap-3">
+              {githubLink && (
+                <a
+                  href={githubLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-neutral-300 transition-colors hover:text-[#F3EFE6]"
+                >
+                  <Github className="h-3.5 w-3.5 text-neutral-400" />
+                  <span>GitHub</span>
+                </a>
+              )}
+
+              {linkedinLink && (
+                <a
+                  href={linkedinLink.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-neutral-300 transition-colors hover:text-[#F3EFE6]"
+                >
+                  <Linkedin className="h-3.5 w-3.5 text-neutral-400" />
+                  <span>LinkedIn</span>
+                </a>
+              )}
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#111113] px-3 py-1 text-xs font-medium text-neutral-200 transition-colors hover:border-white/25 hover:text-[#F3EFE6]"
+                aria-label={`Copy email ${profile.email}`}
+              >
+                {copiedEmail ? (
+                  <>
+                    <Check className="h-3 w-3 text-emerald-400" />
+                    <span>Copied</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="h-3 w-3 text-neutral-400" />
+                    <span>Copy Email</span>
+                  </>
+                )}
+              </button>
+            </div>
+          </div>
         </motion.div>
 
-        {/* Zone 2: Framed Engineering Lab Visual (Non-Project) */}
-        <motion.div style={frameStyle} className="w-full max-w-4xl">
-          <motion.div
-            ref={tiltRef}
-            onMouseMove={handleMouseMove}
-            onMouseLeave={handleMouseLeave}
-            style={tiltStyle}
-            className="overflow-hidden rounded-3xl border border-white/[0.1] bg-[#111113]/95 p-4 shadow-[0_32px_96px_rgba(0,0,0,0.7)] sm:p-6"
-          >
-            <SystemsMatrixConsole />
-          </motion.div>
-        </motion.div>
+        {/* Zone 2: Core Engineering Domains Grid */}
+        <div className="mx-auto w-full max-w-5xl text-left">
+          <p className="mb-3 font-mono text-[11px] uppercase tracking-widest text-neutral-500">
+            Core Engineering Domains
+          </p>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+            {CORE_DOMAINS.map((domain) => (
+              <button
+                key={domain.eyebrow}
+                type="button"
+                onClick={scrollToProjects}
+                className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#111113] p-5 text-left transition-colors hover:border-white/25"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[11px] uppercase tracking-widest text-neutral-400">
+                      {domain.eyebrow}
+                    </span>
+                    <ArrowUpRight className="h-3.5 w-3.5 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#EAE6DF]" />
+                  </div>
+                  <h2 className="mt-2.5 text-base font-semibold tracking-tight text-[#EAE6DF]">
+                    {domain.title}
+                  </h2>
+                  <p className="mt-1.5 text-sm leading-relaxed text-neutral-400">
+                    {domain.description}
+                  </p>
+                </div>
+
+                <p className="mt-4 border-t border-white/[0.06] pt-3 font-mono text-xs text-neutral-300">
+                  {domain.stack}
+                </p>
+              </button>
+            ))}
+          </div>
+        </div>
       </div>
     </section>
   );
