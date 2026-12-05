@@ -50,7 +50,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
   return (
     <section
       id="experience"
-      className="relative isolate bg-[#050505] px-6 py-28 text-[#F5F5F7] [contain:layout_paint] md:py-40"
+      className="relative isolate bg-[#050505] px-6 py-28 text-[#EAE6DF] [contain:layout_paint] md:py-40"
     >
       <BackgroundParallaxLayer word="EXPERIENCE" variant="dark" />
 
@@ -59,7 +59,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
           <p className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
             Experience &amp; Education
           </p>
-          <h2 className="mt-2.5 text-apple-h2 font-bold text-[#F5F5F7]">
+          <h2 className="mt-2.5 text-apple-h2 font-bold text-[#EAE6DF]">
             From lab prototypes to industrial floors.
           </h2>
         </div>
@@ -99,7 +99,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
 
                 <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-baseline">
                   <div>
-                    <h3 className="text-xl font-bold text-[#F5F5F7]">{item.role}</h3>
+                    <h3 className="text-xl font-bold text-[#EAE6DF]">{item.role}</h3>
                     <p className="mt-1 text-sm font-medium text-[#3B82F6]">
                       {item.company}{' '}
                       <span className="font-normal text-[#71717A]">· {item.location}</span>
@@ -162,7 +162,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                       <span className="truncate text-[#3B82F6]">{cert.issuer}</span>
                       <span className="shrink-0 text-[#71717A]">{cert.period}</span>
                     </div>
-                    <h3 className="mt-2 line-clamp-2 text-base font-bold text-[#F5F5F7]">
+                    <h3 className="mt-2 line-clamp-2 text-base font-bold text-[#EAE6DF]">
                       {cert.title}
                     </h3>
                     <p className="mt-1.5 font-mono text-xs text-emerald-400">{cert.credential}</p>
@@ -176,7 +176,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                         loading="lazy"
                         className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-apple group-hover:scale-[1.02]"
                       />
-                      <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/95 text-[#F5F5F7]">
+                      <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/95 text-[#EAE6DF]">
                         <Plus className="h-3.5 w-3.5" />
                       </span>
                     </div>
@@ -229,7 +229,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                         <span>{entry.location}</span>
                         <span>{entry.period}</span>
                       </div>
-                      <h3 className="mt-2 text-base font-bold text-[#F5F5F7]">{entry.org}</h3>
+                      <h3 className="mt-2 text-base font-bold text-[#EAE6DF]">{entry.org}</h3>
                       <p className="mt-0.5 text-xs font-medium text-[#3B82F6]">{entry.role}</p>
                       <p className="mt-2 text-xs leading-relaxed text-[#A1A1AA]">{entry.summary}</p>
                     </div>
@@ -242,7 +242,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                           loading="lazy"
                           className="aspect-[16/10] w-full object-cover object-top transition-transform duration-500 ease-apple group-hover:scale-[1.02]"
                         />
-                        <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/95 text-[#F5F5F7]">
+                        <span className="absolute bottom-2.5 right-2.5 flex h-7 w-7 items-center justify-center rounded-full bg-[#0A0A0A]/95 text-[#EAE6DF]">
                           <Plus className="h-3.5 w-3.5" />
                         </span>
                       </div>
@@ -252,7 +252,7 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                           <span>Campus Collective</span>
                           <span className="text-emerald-400">Active</span>
                         </div>
-                        <div className="text-xs font-medium text-[#F5F5F7]">
+                        <div className="text-xs font-medium text-[#EAE6DF]">
                           Symbiosis Institute of Technology · Pune
                         </div>
                         <div className="text-[11px] text-[#71717A]">
@@ -296,13 +296,13 @@ export function ExperienceSection({ onModalChange }: ExperienceSectionProps) {
                   <p className="font-mono text-xs uppercase tracking-wider text-[#3B82F6]">
                     {selectedCert.issuer} · {selectedCert.period}
                   </p>
-                  <h3 className="mt-1 text-lg font-bold text-[#F5F5F7]">{selectedCert.title}</h3>
+                  <h3 className="mt-1 text-lg font-bold text-[#EAE6DF]">{selectedCert.title}</h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setSelectedCert(null)}
                   aria-label="Close certificate preview"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.05] text-[#F5F5F7] hover:bg-white/[0.12]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.05] text-[#EAE6DF] hover:bg-white/[0.12]"
                 >
                   <X className="h-4 w-4" />
                 </button>

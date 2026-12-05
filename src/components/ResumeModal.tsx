@@ -46,7 +46,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 10, scale: 0.98 }}
             transition={{ type: 'spring', stiffness: 280, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="resume-print-sheet relative max-h-[90vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-6 text-[#1D1D1F] shadow-2xl sm:p-10 print:max-h-none print:overflow-visible print:rounded-none print:p-0 print:shadow-none"
+            className="resume-print-sheet relative max-h-[90vh] w-full max-w-4xl overflow-y-auto overscroll-contain rounded-3xl bg-[#F3EFE6] p-6 text-[#1D1D1F] shadow-2xl sm:p-10 print:max-h-none print:overflow-visible print:rounded-none print:p-0 print:shadow-none"
           >
             {/* Top Toolbar (hidden when printing) */}
             <div className="mb-6 flex items-center justify-between gap-4 border-b border-black/10 pb-4 print:hidden">
@@ -57,7 +57,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                 <button
                   type="button"
                   onClick={handlePrint}
-                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-white transition-colors hover:bg-[#0077ED]"
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-[#EAE6DF] transition-colors hover:bg-[#0077ED]"
                 >
                   <Printer className="h-3.5 w-3.5" />
                   <span>Save / Print PDF</span>
@@ -66,7 +66,7 @@ export function ResumeModal({ isOpen, onClose }: ResumeModalProps) {
                   type="button"
                   onClick={onClose}
                   aria-label="Close resume preview"
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] hover:bg-[#E5E5EA]"
+                  className="flex h-9 w-9 items-center justify-center rounded-full bg-[#EAE6DF] text-[#1D1D1F] hover:bg-[#E5E5EA]"
                 >
                   <X className="h-4 w-4" />
                 </button>

@@ -60,7 +60,7 @@ function ProjectCard({
       tabIndex={0}
       role="button"
       aria-label={`Open technical case study for ${project.title}`}
-      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl bg-[#F5F5F7] p-7 shadow-[0_12px_36px_rgba(0,0,0,0.05)] sm:p-9 ${
+      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-black/[0.08] bg-[#F2EEE6] p-7 shadow-[0_12px_36px_rgba(0,0,0,0.05)] sm:p-9 ${
         horizontal ? 'w-[540px] shrink-0' : 'w-full'
       }`}
     >
@@ -84,7 +84,7 @@ function ProjectCard({
 
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1D1D1F] text-white transition-transform duration-300 group-hover:scale-105"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1D1D1F] text-[#EAE6DF] transition-transform duration-300 group-hover:scale-105"
         >
           <Plus className="h-4 w-4" />
         </span>
@@ -103,7 +103,7 @@ function ProjectCard({
           {project.tech.slice(0, 4).map((t) => (
             <span
               key={t}
-              className="rounded-full bg-white px-3 py-1 text-[11px] font-medium text-[#1D1D1F]/80"
+              className="rounded-full bg-[#EAE4D8] px-3 py-1 text-[11px] font-medium text-[#1D1D1F]/80"
             >
               {t}
             </span>
@@ -202,7 +202,7 @@ export function ProjectsSection({
   return (
     <section
       id="work"
-      className="relative isolate bg-white py-28 text-[#1D1D1F] [contain:layout_paint] md:py-40"
+      className="relative isolate bg-[#EAE4D8] py-28 text-[#1D1D1F] [contain:layout_paint] md:py-40"
     >
       <BackgroundParallaxLayer word="WORK" variant="light" />
 
@@ -273,7 +273,7 @@ export function ProjectsSection({
                   tabIndex={hasMedia ? 0 : undefined}
                   role={hasMedia ? 'button' : undefined}
                   aria-label={hasMedia ? `More details for ${build.title}` : undefined}
-                  className={`group flex h-full flex-col justify-between rounded-3xl bg-[#F5F5F7] p-6 transition-transform duration-300 hover:-translate-y-1 ${
+                  className={`group flex h-full flex-col justify-between rounded-3xl border border-black/[0.08] bg-[#F2EEE6] p-6 transition-transform duration-300 hover:-translate-y-1 ${
                     hasMedia ? 'cursor-pointer' : ''
                   }`}
                 >
@@ -283,7 +283,7 @@ export function ProjectsSection({
                         {build.category}
                       </span>
                       {hasMedia && (
-                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1D1D1F] text-white">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-full bg-[#1D1D1F] text-[#EAE6DF]">
                           <Plus className="h-3.5 w-3.5" />
                         </span>
                       )}
@@ -301,7 +301,7 @@ export function ProjectsSection({
                     {build.tech.map((t) => (
                       <span
                         key={t}
-                        className="rounded-full bg-white px-2.5 py-0.5 text-[10px] font-medium text-[#1D1D1F]/75"
+                        className="rounded-full bg-[#EAE4D8] px-2.5 py-0.5 text-[10px] font-medium text-[#1D1D1F]/75"
                       >
                         {t}
                       </span>
@@ -335,7 +335,7 @@ export function ProjectsSection({
               exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
               transition={{ type: 'spring', stiffness: 260, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl bg-white p-6 text-[#1D1D1F] shadow-2xl sm:p-9"
+              className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl bg-[#F3EFE6] p-6 text-[#1D1D1F] shadow-2xl sm:p-9"
             >
               {/* Modal Header */}
               <div className="flex items-start justify-between gap-4">
@@ -355,7 +355,7 @@ export function ProjectsSection({
                   type="button"
                   onClick={handleCloseModal}
                   aria-label="Close project details"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#F5F5F7] text-[#1D1D1F] transition-colors hover:bg-[#E5E5EA]"
+                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAE6DF] text-[#1D1D1F] transition-colors hover:bg-[#E5E5EA]"
                 >
                   <X className="h-4 w-4" />
                 </button>
@@ -386,7 +386,7 @@ export function ProjectsSection({
                           }`}
                         >
                           {item.type === 'video' ? (
-                            <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#1D1D1F] font-mono text-[10px] uppercase text-white">
+                            <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#1D1D1F] font-mono text-[10px] uppercase text-[#EAE6DF]">
                               Play Video
                             </div>
                           ) : (
@@ -410,7 +410,7 @@ export function ProjectsSection({
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="Open"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-white hover:bg-[#0077ED]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-[#EAE6DF] hover:bg-[#0077ED]"
                       >
                         <span>Live Demo</span>
                         <ArrowUpRight className="h-3.5 w-3.5" />
@@ -422,7 +422,7 @@ export function ProjectsSection({
                         target="_blank"
                         rel="noreferrer"
                         data-cursor="Open"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#F5F5F7] px-4 py-2 text-xs font-medium text-[#1D1D1F] hover:bg-[#E5E5EA]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#EAE6DF] px-4 py-2 text-xs font-medium text-[#1D1D1F] hover:bg-[#E5E5EA]"
                       >
                         <Github className="h-3.5 w-3.5" />
                         <span>View on GitHub</span>
@@ -440,7 +440,7 @@ export function ProjectsSection({
               {selectedProject.metrics.length > 0 && (
                 <div className="mt-6 grid grid-cols-3 gap-3">
                   {selectedProject.metrics.map((metric) => (
-                    <div key={metric.label} className="rounded-2xl bg-[#F5F5F7] p-4">
+                    <div key={metric.label} className="rounded-2xl bg-[#EAE6DF] p-4">
                       <div className="font-mono text-[11px] uppercase text-[#86868B]">
                         {metric.label}
                       </div>
@@ -452,7 +452,7 @@ export function ProjectsSection({
 
               {/* 3. System / Tech Architecture */}
               {selectedProject.architecture && selectedProject.architecture.length > 0 && (
-                <div className="mt-7 rounded-2xl border border-black/[0.06] bg-[#F5F5F7] p-5">
+                <div className="mt-7 rounded-2xl border border-black/[0.06] bg-[#EAE6DF] p-5">
                   <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#1D1D1F]">
                     <Layers className="h-4 w-4 text-[#0071E3]" />
                     <span>System Architecture</span>
@@ -517,7 +517,7 @@ export function ProjectsSection({
                 {selectedProject.tech.map((tag) => (
                   <span
                     key={tag}
-                    className="rounded-full bg-[#F5F5F7] px-3 py-1 text-[11px] font-medium text-[#1D1D1F]/75"
+                    className="rounded-full bg-[#EAE6DF] px-3 py-1 text-[11px] font-medium text-[#1D1D1F]/75"
                   >
                     {tag}
                   </span>

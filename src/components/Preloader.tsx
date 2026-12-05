@@ -58,7 +58,7 @@ export function Preloader() {
           initial={{ y: '0%' }}
           exit={{ y: '-100%' }}
           transition={{ duration: 0.55, ease: EASE }}
-          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#050505] px-6 py-10 text-[#F5F5F7] will-change-transform sm:px-10"
+          className="fixed inset-0 z-[100] flex flex-col justify-between bg-[#050505] px-6 py-10 text-[#EAE6DF] will-change-transform sm:px-10"
         >
           <div className="flex items-center justify-between font-mono text-xs uppercase tracking-widest text-[#71717A]">
             <span>{PORTFOLIO_DATA.profile.name}</span>
@@ -70,7 +70,7 @@ export function Preloader() {
               <span className="text-xs uppercase tracking-widest text-[#A1A1AA]">
                 Loading Systems
               </span>
-              <span className="text-3xl font-bold tabular-nums text-[#F5F5F7]">
+              <span className="text-3xl font-bold tabular-nums text-[#EAE6DF]">
                 {String(progress).padStart(2, '0')}
               </span>
             </div>

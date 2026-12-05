@@ -44,7 +44,7 @@ export function BackgroundParallaxLayer({
   const glowStyle: MotionStyle = shouldReduceMotion ? {} : { y: glowY };
 
   const textColor =
-    variant === 'light' ? 'text-black opacity-[0.035]' : 'text-white opacity-[0.035]';
+    variant === 'light' ? 'text-black opacity-[0.035]' : 'text-[#EAE6DF] opacity-[0.035]';
 
   return (
     <div

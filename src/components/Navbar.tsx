@@ -99,7 +99,7 @@ export function Navbar({
         <a
           href="#top"
           onClick={(e) => scrollToHref(e, '#top')}
-          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#F5F5F7] transition-opacity hover:opacity-80"
+          className="flex items-center gap-2.5 text-sm font-semibold tracking-tight text-[#EAE6DF] transition-opacity hover:opacity-80"
         >
           <span className="flex h-6 w-6 items-center justify-center rounded-full border border-white/[0.14] bg-white/[0.04] font-mono text-[10px] text-[#3B82F6]">
             {PORTFOLIO_DATA.profile.monogram}
@@ -116,7 +116,7 @@ export function Navbar({
                   href={item.href}
                   onClick={(e) => scrollToHref(e, item.href)}
                   className={`relative inline-flex items-center rounded-full px-3 py-1 text-xs font-medium transition-colors ${
-                    isActive ? 'text-[#F5F5F7]' : 'text-[#A1A1AA] hover:text-[#F5F5F7]'
+                    isActive ? 'text-[#EAE6DF]' : 'text-[#A1A1AA] hover:text-[#F3EFE6]'
                   }`}
                 >
                   {isActive && (
@@ -145,7 +145,7 @@ export function Navbar({
               onOpenPalette();
             }}
             aria-label="Open command palette"
-            className="hidden items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F5F5F7] sm:inline-flex"
+            className="hidden items-center gap-1 rounded-full border border-white/[0.1] bg-white/[0.04] px-2.5 py-1 font-mono text-[11px] text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F3EFE6] sm:inline-flex"
           >
             <Command className="h-3 w-3" />
             <span>K</span>
@@ -156,7 +156,7 @@ export function Navbar({
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
             title={soundEnabled ? 'Sound FX: On' : 'Sound FX: Muted'}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F5F5F7]"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F3EFE6]"
           >
             {soundEnabled ? (
               <Volume2 className="h-3.5 w-3.5 text-[#3B82F6]" />
@@ -169,7 +169,7 @@ export function Navbar({
             type="button"
             onClick={onOpenResume}
             data-cursor="Open"
-            className="hidden items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#F5F5F7] transition-colors hover:border-white/25 sm:inline-flex"
+            className="hidden items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#EAE6DF] transition-colors hover:border-white/25 sm:inline-flex"
           >
             <FileText className="h-3.5 w-3.5 text-[#3B82F6]" />
             <span>Resume</span>
@@ -179,7 +179,7 @@ export function Navbar({
             as="a"
             href="#contact"
             onClick={(e) => scrollToHref(e, '#contact')}
-            className="rounded-full bg-[#3B82F6] px-4 py-1.5 text-xs font-medium text-white transition-colors hover:bg-[#2563EB]"
+            className="rounded-full bg-[#3B82F6] px-4 py-1.5 text-xs font-medium text-[#EAE6DF] transition-colors hover:bg-[#2563EB]"
           >
             Get in Touch
           </MagneticButton>
@@ -188,7 +188,7 @@ export function Navbar({
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
             aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] text-[#F5F5F7] lg:hidden"
+            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] text-[#EAE6DF] lg:hidden"
           >
             {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
           </button>
@@ -210,7 +210,7 @@ export function Navbar({
                   <a
                     href={item.href}
                     onClick={(e) => scrollToHref(e, item.href)}
-                    className="block rounded-xl px-3 py-2 text-xs font-medium text-[#A1A1AA] hover:bg-white/[0.05] hover:text-[#F5F5F7]"
+                    className="block rounded-xl px-3 py-2 text-xs font-medium text-[#A1A1AA] hover:bg-white/[0.05] hover:text-[#F3EFE6]"
                   >
                     {item.label}
                   </a>

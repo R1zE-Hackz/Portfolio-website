@@ -219,7 +219,7 @@ export function CommandPalette({
             exit={prefersReduced ? { opacity: 0 } : { opacity: 0, scale: 0.97, y: -6 }}
             transition={{ type: 'spring', stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.14] bg-[#111113]/95 text-[#F5F5F7] shadow-[0_32px_96px_rgba(0,0,0,0.75)]"
+            className="w-full max-w-xl overflow-hidden rounded-3xl border border-white/[0.14] bg-[#111113]/95 text-[#EAE6DF] shadow-[0_32px_96px_rgba(0,0,0,0.75)]"
           >
             {/* Search Input */}
             <div className="flex items-center gap-3 border-b border-white/[0.08] px-5 py-4">
@@ -230,13 +230,13 @@ export function CommandPalette({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="Type a command, section, or project..."
-                className="w-full bg-transparent text-sm text-[#F5F5F7] placeholder:text-[#71717A] focus:outline-none"
+                className="w-full bg-transparent text-sm text-[#EAE6DF] placeholder:text-[#71717A] focus:outline-none"
               />
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close command palette"
-                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.06] text-[#A1A1AA] hover:text-white"
+                className="flex h-7 w-7 items-center justify-center rounded-full bg-white/[0.06] text-[#A1A1AA] hover:text-[#F3EFE6]"
               >
                 <X className="h-3.5 w-3.5" />
               </button>
@@ -274,8 +274,8 @@ export function CommandPalette({
                               }}
                               className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-left text-xs transition-colors ${
                                 isSelected
-                                  ? 'bg-[#3B82F6]/20 text-white'
-                                  : 'text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#F5F5F7]'
+                                  ? 'bg-[#3B82F6]/20 text-[#EAE6DF]'
+                                  : 'text-[#A1A1AA] hover:bg-white/[0.04] hover:text-[#F3EFE6]'
                               }`}
                             >
                               <span className="flex items-center gap-2.5">

@@ -96,7 +96,7 @@ export function App() {
 
   return (
     <MotionConfig reducedMotion="user">
-      <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-[#F5F5F7]">
+      <div className="relative min-h-screen overflow-x-clip bg-[#050505] text-[#EAE6DF]">
         {/* Entry Preloader (once per session, ~0.75s) */}
         <Preloader />
 

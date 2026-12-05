@@ -68,7 +68,7 @@ export function ProjectMockup({
 
   if (kind === 'projgeo-vision') {
     return (
-      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-4 font-mono text-[10px] text-[#86868B] shadow-sm">
+      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-[#F3EFE6] p-4 font-mono text-[10px] text-[#86868B] shadow-sm">
         <div className="mb-3 flex items-center justify-between border-b border-black/[0.06] pb-2">
           <span className="font-medium text-[#1D1D1F]">projgeo // ransac_vp.py</span>
           <span className="rounded-full bg-[#0071E3]/10 px-2 py-0.5 text-[#0071E3]">
@@ -77,7 +77,7 @@ export function ProjectMockup({
         </div>
 
         <div className="grid grid-cols-12 gap-3">
-          <div className="col-span-7 rounded-xl bg-[#F5F5F7] p-2.5">
+          <div className="col-span-7 rounded-xl bg-[#EAE6DF] p-2.5">
             <svg viewBox="0 0 200 92" className="h-24 w-full" aria-hidden="true">
               <line x1="10" y1="78" x2="108" y2="34" stroke="#0071E3" strokeWidth="1.6" />
               <line x1="18" y1="86" x2="108" y2="34" stroke="#0071E3" strokeWidth="1.2" strokeOpacity="0.55" />
@@ -88,7 +88,7 @@ export function ProjectMockup({
               <text x="116" y="30" fill="#1D1D1F" fontSize="8">VP1</text>
             </svg>
           </div>
-          <div className="col-span-5 flex flex-col justify-between rounded-xl bg-[#F5F5F7] p-2.5">
+          <div className="col-span-5 flex flex-col justify-between rounded-xl bg-[#EAE6DF] p-2.5">
             <div className="space-y-1.5">
               <div className="flex justify-between">
                 <span>atlanta_err</span>
@@ -114,12 +114,12 @@ export function ProjectMockup({
 
   if (kind === 'amr-logistics') {
     return (
-      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-4 font-mono text-[10px] text-[#86868B] shadow-sm">
+      <div className="relative h-full w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-[#F3EFE6] p-4 font-mono text-[10px] text-[#86868B] shadow-sm">
         <div className="mb-3 flex items-center justify-between border-b border-black/[0.06] pb-2">
           <span className="font-medium text-[#1D1D1F]">MODBUS TCP // 6-AMR FLEET</span>
           <span className="text-emerald-600">PLC SYNC OK</span>
         </div>
-        <div className="rounded-xl bg-[#F5F5F7] p-3">
+        <div className="rounded-xl bg-[#EAE6DF] p-3">
           <svg viewBox="0 0 220 76" className="h-20 w-full" aria-hidden="true">
             <path
               d="M 16 60 Q 65 14, 115 38 T 204 20"
@@ -139,12 +139,12 @@ export function ProjectMockup({
   }
 
   return (
-    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-white p-4 font-mono text-[10px] text-[#86868B] shadow-sm">
+    <div className="relative h-full w-full overflow-hidden rounded-2xl border border-black/[0.06] bg-[#F3EFE6] p-4 font-mono text-[10px] text-[#86868B] shadow-sm">
       <div className="mb-3 flex items-center justify-between border-b border-black/[0.06] pb-2">
         <span className="font-medium text-[#1D1D1F]">ROS // OMNIWHEEL_IK &amp; WAYPOINT_CTRL</span>
         <span className="text-emerald-600">GAZEBO · MUJOCO</span>
       </div>
-      <div className="space-y-2 rounded-xl bg-[#F5F5F7] p-3">
+      <div className="space-y-2 rounded-xl bg-[#EAE6DF] p-3">
         <div className="grid grid-cols-3 border-b border-black/[0.06] pb-1 text-[#86868B]">
           <span>node</span>
           <span>pipeline</span>

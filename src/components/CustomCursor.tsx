@@ -101,7 +101,7 @@ export function CustomCursor() {
       transition={{ type: 'spring', stiffness: 450, damping: 32 }}
       className={`pointer-events-none fixed left-0 top-0 z-[90] flex items-center justify-center rounded-full will-change-transform ${
         hasLabel
-          ? 'h-[30px] bg-[#F5F5F7] px-3 text-[11px] font-semibold tracking-wide text-[#050505] shadow-[0_6px_20px_rgba(0,0,0,0.35)]'
+          ? 'h-[30px] bg-[#EAE6DF] px-3 text-[11px] font-semibold tracking-wide text-[#050505] shadow-[0_6px_20px_rgba(0,0,0,0.35)]'
           : 'h-3.5 w-3.5 border border-white/60 bg-[#3B82F6]/35'
       }`}
     >

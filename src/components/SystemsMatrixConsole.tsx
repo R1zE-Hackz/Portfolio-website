@@ -350,7 +350,7 @@ export function SystemsMatrixConsole() {
         for (let idx = 0; idx < joints.length; idx++) {
           const pt = joints[idx];
           ctx.fillStyle =
-            idx === 0 ? '#F5F5F7' : idx === joints.length - 1 ? '#60A5FA' : '#3B82F6';
+            idx === 0 ? '#EAE6DF' : idx === joints.length - 1 ? '#60A5FA' : '#3B82F6';
           ctx.beginPath();
           ctx.arc(pt.x, pt.y, idx === 0 ? 5.5 : 4.2, 0, Math.PI * 2);
           ctx.fill();
@@ -639,7 +639,7 @@ export function SystemsMatrixConsole() {
     <div className="rounded-2xl border border-white/[0.08] bg-[#080B10] p-4 sm:p-6">
       {/* Top HUD Bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.08] pb-3 font-mono text-[11px]">
-        <span className="inline-flex items-center gap-2 text-[#F5F5F7]">
+        <span className="inline-flex items-center gap-2 text-[#EAE6DF]">
           <span className="relative flex h-2 w-2">
             {!prefersReduced && (
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#3B82F6] opacity-75" />
@@ -723,7 +723,7 @@ export function SystemsMatrixConsole() {
                 />
               )}
               <div className="text-[10px] uppercase text-[#71717A]">{tab.title}</div>
-              <div className={`mt-1 font-medium ${isActive ? 'text-white' : 'text-[#F5F5F7]'}`}>
+              <div className={`mt-1 font-medium ${isActive ? 'text-[#EAE6DF]' : 'text-[#EAE6DF]'}`}>
                 {tab.subtitle}
               </div>
             </button>

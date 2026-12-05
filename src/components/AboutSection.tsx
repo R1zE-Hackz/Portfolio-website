@@ -73,7 +73,7 @@ function BeatTextLayer({
       <span className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
         {beat.eyebrow}
       </span>
-      <p className="mt-4 text-xl font-medium leading-relaxed text-[#F5F5F7] sm:text-2xl">
+      <p className="mt-4 text-xl font-medium leading-relaxed text-[#EAE6DF] sm:text-2xl">
         {beat.text}
       </p>
     </motion.div>
@@ -128,14 +128,14 @@ export function AboutSection() {
     return (
       <section
         id="about"
-        className="relative isolate bg-black px-6 py-28 text-[#F5F5F7] [contain:layout_paint] md:py-40"
+        className="relative isolate bg-black px-6 py-28 text-[#EAE6DF] [contain:layout_paint] md:py-40"
       >
         <div className="mx-auto max-w-7xl space-y-16">
           <div>
             <p className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
               About &amp; Story
             </p>
-            <h2 className="mt-3 text-apple-h2 font-bold text-[#F5F5F7]">
+            <h2 className="mt-3 text-apple-h2 font-bold text-[#EAE6DF]">
               {PORTFOLIO_DATA.about.heading}
             </h2>
           </div>
@@ -165,7 +165,7 @@ export function AboutSection() {
     <section
       id="about"
       ref={containerRef}
-      className="relative isolate h-[300vh] bg-black text-[#F5F5F7] [contain:layout_paint]"
+      className="relative isolate h-[300vh] bg-black text-[#EAE6DF] [contain:layout_paint]"
     >
       <div className="sticky top-0 flex h-screen items-center overflow-hidden">
         <BackgroundParallaxLayer word="ABOUT" variant="dark" />
@@ -175,7 +175,7 @@ export function AboutSection() {
             <p className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
               About &amp; Story
             </p>
-            <h2 className="mt-2.5 text-apple-h2 font-bold text-[#F5F5F7]">
+            <h2 className="mt-2.5 text-apple-h2 font-bold text-[#EAE6DF]">
               {PORTFOLIO_DATA.about.heading}
             </h2>
 

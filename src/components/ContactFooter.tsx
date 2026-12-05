@@ -164,7 +164,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
     <footer
       id="contact"
       ref={footerRef}
-      className="relative isolate z-10 bg-black px-6 py-32 text-[#F5F5F7] [contain:layout_paint]"
+      className="relative isolate z-10 bg-black px-6 py-32 text-[#EAE6DF] [contain:layout_paint]"
     >
       <BackgroundParallaxLayer word="CONTACT" variant="dark" />
 
@@ -176,7 +176,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
 
           <motion.h2
             style={headlineStyle}
-            className="mt-4 max-w-4xl text-apple-hero font-bold text-[#F5F5F7]"
+            className="mt-4 max-w-4xl text-apple-hero font-bold text-[#EAE6DF]"
           >
             Let&apos;s build something together.
           </motion.h2>
@@ -191,7 +191,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
                   type="button"
                   onClick={() => setSelectedTrack(track.id)}
                   className={`relative rounded-full px-5 py-2 text-xs font-medium transition-colors sm:text-sm ${
-                    isSelected ? 'text-[#050505]' : 'text-[#A1A1AA] hover:text-[#F5F5F7]'
+                    isSelected ? 'text-[#050505]' : 'text-[#A1A1AA] hover:text-[#F3EFE6]'
                   }`}
                 >
                   {isSelected && (
@@ -202,7 +202,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
                           ? { duration: 0 }
                           : { type: 'spring', stiffness: 360, damping: 28 }
                       }
-                      className="absolute inset-0 rounded-full bg-[#F5F5F7]"
+                      className="absolute inset-0 rounded-full bg-[#EAE6DF]"
                     />
                   )}
                   <span className="relative z-10">{track.label}</span>
@@ -221,7 +221,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
                 exit={prefersReduced ? undefined : { opacity: 0, y: -8 }}
                 transition={{ duration: 0.22 }}
               >
-                <h3 className="text-xl font-semibold text-[#F5F5F7] sm:text-2xl">
+                <h3 className="text-xl font-semibold text-[#EAE6DF] sm:text-2xl">
                   {activeTrack.headline}
                 </h3>
                 <p className="mt-3 text-sm leading-relaxed text-[#A1A1AA] sm:text-base">
@@ -238,7 +238,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
               <MagneticButton
                 onClick={handleCopyEmail}
                 ariaLabel={`Copy email address ${profile.email}`}
-                className="inline-flex items-center gap-2.5 rounded-full bg-[#3B82F6] px-6 py-3.5 text-sm font-medium text-white transition-colors hover:bg-[#2563EB]"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#3B82F6] px-6 py-3.5 text-sm font-medium text-[#EAE6DF] transition-colors hover:bg-[#2563EB]"
               >
                 <AnimatePresence mode="wait" initial={false}>
                   {copied ? (
@@ -273,7 +273,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
             <div data-cursor="Open">
               <MagneticButton
                 onClick={onOpenResume}
-                className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-[#F5F5F7] transition-colors hover:bg-white/[0.1]"
+                className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.04] px-6 py-3.5 text-sm font-medium text-[#EAE6DF] transition-colors hover:bg-white/[0.1]"
               >
                 <FileDown className="h-4 w-4 text-[#3B82F6]" />
                 <span>View / Download Resume</span>
@@ -302,7 +302,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Your name"
-                  className="w-full rounded-xl border border-white/[0.1] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F7] placeholder:text-[#71717A] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#050505] px-4 py-2.5 text-sm text-[#EAE6DF] placeholder:text-[#71717A] focus:border-[#3B82F6] focus:outline-none"
                 />
               </div>
 
@@ -317,7 +317,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="you@example.com"
-                  className="w-full rounded-xl border border-white/[0.1] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F7] placeholder:text-[#71717A] focus:border-[#3B82F6] focus:outline-none"
+                  className="w-full rounded-xl border border-white/[0.1] bg-[#050505] px-4 py-2.5 text-sm text-[#EAE6DF] placeholder:text-[#71717A] focus:border-[#3B82F6] focus:outline-none"
                 />
               </div>
             </div>
@@ -333,7 +333,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}
                 placeholder="Tell me about your robotics, vision, or embedded systems project..."
-                className="w-full resize-none rounded-xl border border-white/[0.1] bg-[#050505] px-4 py-2.5 text-sm text-[#F5F5F7] placeholder:text-[#71717A] focus:border-[#3B82F6] focus:outline-none"
+                className="w-full resize-none rounded-xl border border-white/[0.1] bg-[#050505] px-4 py-2.5 text-sm text-[#EAE6DF] placeholder:text-[#71717A] focus:border-[#3B82F6] focus:outline-none"
               />
             </div>
 
@@ -341,7 +341,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
               <button
                 type="submit"
                 disabled={formState === 'loading'}
-                className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] px-5 py-2.5 text-xs font-semibold text-[#050505] transition-opacity hover:opacity-90 disabled:opacity-60"
+                className="inline-flex items-center gap-2 rounded-full bg-[#EAE6DF] px-5 py-2.5 text-xs font-semibold text-[#050505] transition-colors hover:bg-[#F3EFE6] disabled:opacity-60"
               >
                 {formState === 'loading' ? (
                   <>
@@ -383,7 +383,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
                   href={social.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.02] px-4 py-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/35 hover:text-[#F5F5F7]"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/[0.15] bg-white/[0.02] px-4 py-2 text-xs font-medium text-[#A1A1AA] transition-colors hover:border-white/35 hover:text-[#F3EFE6]"
                 >
                   {social.icon === 'github' ? (
                     <Github className="h-3.5 w-3.5" />
@@ -405,7 +405,7 @@ export function ContactFooter({ onOpenResume }: ContactFooterProps) {
           <button
             type="button"
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 text-[#A1A1AA] transition-colors hover:text-[#F5F5F7]"
+            className="inline-flex items-center gap-1.5 text-[#A1A1AA] transition-colors hover:text-[#F3EFE6]"
           >
             <span>Back to top</span>
             <ArrowUp className="h-3.5 w-3.5" />

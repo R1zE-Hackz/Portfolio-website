@@ -125,7 +125,7 @@ export function Hero({ onOpenResume }: HeroProps) {
             </span>
           </div>
 
-          <h1 className="mt-6 max-w-5xl text-apple-hero font-bold text-[#F5F5F7]">
+          <h1 className="mt-6 max-w-5xl text-apple-hero font-bold text-[#EAE6DF]">
             <HeroMaskLine delay={0.06}>
               <span>{profile.name} —</span>
             </HeroMaskLine>
@@ -133,7 +133,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               <span className="text-[#A1A1AA]">Robotics. Vision.</span>
             </HeroMaskLine>
             <HeroMaskLine delay={0.22}>
-              <span className="bg-gradient-to-r from-[#F5F5F7] via-[#A1A1AA] to-[#3B82F6] bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-[#EAE6DF] via-[#A1A1AA] to-[#3B82F6] bg-clip-text text-transparent">
                 Built for real hardware.
               </span>
             </HeroMaskLine>
@@ -146,7 +146,7 @@ export function Hero({ onOpenResume }: HeroProps) {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
             <MagneticButton
               onClick={scrollToAbout}
-              className="inline-flex items-center gap-2 rounded-full bg-[#F5F5F7] px-6 py-3 text-sm font-medium text-[#050505] shadow-[0_8px_28px_rgba(59,130,246,0.2)] transition-opacity hover:opacity-95"
+              className="inline-flex items-center gap-2 rounded-full bg-[#EAE6DF] px-6 py-3 text-sm font-medium text-[#050505] shadow-[0_8px_28px_rgba(59,130,246,0.2)] transition-colors hover:bg-[#F3EFE6]"
             >
               <span>Explore Engineering</span>
               <ArrowDown className="h-4 w-4" />
@@ -154,7 +154,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
             <MagneticButton
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111113] px-6 py-3 text-sm font-medium text-[#F5F5F7] transition-colors hover:border-white/25"
+              className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111113] px-6 py-3 text-sm font-medium text-[#EAE6DF] transition-colors hover:border-white/25"
             >
               <FileDown className="h-4 w-4 text-[#3B82F6]" />
               <span data-cursor="Open">Resume PDF</span>

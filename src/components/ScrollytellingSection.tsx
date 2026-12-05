@@ -96,7 +96,7 @@ function BeatStatement({
       <span className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
         {beat.eyebrow}
       </span>
-      <h2 className="mt-3 max-w-3xl text-apple-h2 font-bold text-[#F5F5F7]">
+      <h2 className="mt-3 max-w-3xl text-apple-h2 font-bold text-[#EAE6DF]">
         {beat.statement}
       </h2>
       <motion.p style={subStyle} className="mt-3 max-w-xl text-sm text-[#86868B] sm:text-base">
@@ -172,7 +172,7 @@ export function ScrollytellingSection() {
 
   if (prefersReduced) {
     return (
-      <section id="story" className="relative bg-black px-4 py-24 text-white [contain:layout_paint] sm:px-6">
+      <section id="story" className="relative bg-black px-4 py-24 text-[#EAE6DF] [contain:layout_paint] sm:px-6">
         <div className="mx-auto max-w-canvas space-y-16">
           {STORY_BEATS.map((beat) => (
             <div key={beat.id} className="grid grid-cols-1 items-center gap-8 md:grid-cols-2">
@@ -180,7 +180,7 @@ export function ScrollytellingSection() {
                 <span className="font-mono text-xs uppercase tracking-widest text-[#3B82F6]">
                   {beat.eyebrow}
                 </span>
-                <h2 className="mt-3 text-apple-h3 font-bold text-white">{beat.statement}</h2>
+                <h2 className="mt-3 text-apple-h3 font-bold text-[#EAE6DF]">{beat.statement}</h2>
                 <p className="mt-3 text-sm text-[#86868B]">{beat.subline}</p>
               </div>
               <div className="overflow-hidden rounded-3xl border border-white/15 bg-[#111113]">
@@ -201,7 +201,7 @@ export function ScrollytellingSection() {
     <section
       id="story"
       ref={containerRef}
-      className="relative h-[320vh] overflow-x-clip bg-black text-white [contain:layout_paint]"
+      className="relative h-[320vh] overflow-x-clip bg-black text-[#EAE6DF] [contain:layout_paint]"
     >
       <div className="sticky top-0 flex h-screen flex-col items-center justify-center px-4 py-20 sm:px-6">
         <div className="mx-auto flex w-full max-w-4xl flex-col items-center">

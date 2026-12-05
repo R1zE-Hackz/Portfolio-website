@@ -92,7 +92,7 @@ export function FeatureTicker() {
     <section
       id="capabilities"
       ref={sectionRef}
-      className="relative overflow-x-clip bg-[#F5F5F7] px-4 py-28 text-[#1D1D1F] [contain:layout_paint] sm:px-6 sm:py-36"
+      className="relative overflow-x-clip bg-[#EAE6DF] px-4 py-28 text-[#1D1D1F] [contain:layout_paint] sm:px-6 sm:py-36"
     >
       {/* Background Parallax Accent */}
       <Parallax
@@ -172,7 +172,7 @@ export function FeatureTicker() {
                                 {item.tags.map((tag) => (
                                   <span
                                     key={tag}
-                                    className="rounded-full bg-white px-3 py-0.5 font-mono text-[10px] font-medium text-[#1D1D1F]/80 shadow-sm"
+                                    className="rounded-full bg-[#F3EFE6] px-3 py-0.5 font-mono text-[10px] font-medium text-[#1D1D1F]/80 shadow-sm"
                                   >
                                     {tag}
                                   </span>
