@@ -88,8 +88,8 @@ export interface SocialLink {
 
 export const PORTFOLIO_DATA = {
   profile: {
-    name: 'arnav vadhera',
-    monogram: 'av',
+    name: 'Arnav Vadhera',
+    monogram: 'AV',
     role: 'Robotics & Automation Engineer',
     subtitle: 'Embedded Systems, Computer Vision & Industrial Automation',
     location: 'New Delhi / Pune, India',
