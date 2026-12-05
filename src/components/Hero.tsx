@@ -127,8 +127,17 @@ export function Hero({ onOpenResume }: HeroProps) {
     <section
       id="top"
       ref={heroRef}
-      className="relative isolate flex min-h-screen flex-col justify-center bg-[#050505] px-4 pb-24 pt-28 [contain:layout_paint] sm:px-6"
+      className="relative isolate flex min-h-[calc(100vh-3.5rem)] flex-col justify-center bg-[#050505] px-4 pb-24 pt-16 [contain:layout_paint] sm:px-6 sm:pt-20"
     >
+      {/* Subtle ambient radial gradient spot for glass depth */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-24 h-[420px] w-[720px] -translate-x-1/2 rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%)',
+        }}
+      />
       {/* Clean 2-zone vertical layout with strict gap-12 spacing */}
       <div className="relative z-10 mx-auto flex w-full max-w-6xl flex-col items-center gap-12 text-center">
         {/* Zone 1: Open Hero Text, CTAs & Horizontal Metadata Row */}
@@ -164,7 +173,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
             <MagneticButton
               onClick={onOpenResume}
-              className="inline-flex items-center gap-2 rounded-full border border-white/[0.12] bg-[#111113] px-6 py-3 text-sm font-medium text-[#EAE6DF] transition-colors hover:border-white/25"
+              className="glass-pill inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-medium text-[#EAE6DF] transition-colors hover:border-white/25"
             >
               <FileDown className="h-4 w-4 text-[#3B82F6]" />
               <span data-cursor="Open">Resume PDF</span>
@@ -180,7 +189,7 @@ export function Hero({ onOpenResume }: HeroProps) {
 
             <span aria-hidden="true" className="hidden h-3 w-px bg-white/10 sm:inline-block" />
 
-            <span className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-[#111113] px-3 py-1">
+            <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3 py-1">
               <span className="relative flex h-2 w-2">
                 {!prefersReduced && (
                   <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
@@ -222,7 +231,7 @@ export function Hero({ onOpenResume }: HeroProps) {
               <button
                 type="button"
                 onClick={handleCopyEmail}
-                className="inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-[#111113] px-3 py-1 text-xs font-medium text-neutral-200 transition-colors hover:border-white/25 hover:text-[#F3EFE6]"
+                className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-medium text-neutral-200 transition-colors hover:border-white/25 hover:text-[#F3EFE6]"
                 aria-label={`Copy email ${profile.email}`}
               >
                 {copiedEmail ? (

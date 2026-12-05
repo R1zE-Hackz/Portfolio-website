@@ -6,7 +6,7 @@ import {
   useReducedMotion,
   useScroll,
 } from 'framer-motion';
-import { Command, FileText, Menu, Volume2, VolumeX, X } from 'lucide-react';
+import { Command, FileText, Menu, Moon, Sun, Volume2, VolumeX, X } from 'lucide-react';
 import { PORTFOLIO_DATA } from '../data/portfolio';
 import { MagneticButton } from './MagneticButton';
 
@@ -35,8 +35,26 @@ export function Navbar({
   const [scrolled, setScrolled] = useState(false);
   const [activeHref, setActiveHref] = useState<string>('');
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [theme, setTheme] = useState<'dark' | 'light'>(() => {
+    if (typeof document !== 'undefined') {
+      return document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    }
+    return 'dark';
+  });
   const { scrollY } = useScroll();
   const prefersReduced = useReducedMotion();
+
+  const toggleTheme = () => {
+    onPlayTick('soft');
+    const nextTheme = theme === 'dark' ? 'light' : 'dark';
+    setTheme(nextTheme);
+    document.documentElement.setAttribute('data-theme', nextTheme);
+    try {
+      localStorage.setItem('portfolio-v2-theme', nextTheme);
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   useMotionValueEvent(scrollY, 'change', (latest) => {
     setScrolled(latest > 100);
@@ -81,20 +99,16 @@ export function Navbar({
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 px-4 transition-all duration-300 sm:px-6 ${
-        scrolled ? 'pt-2.5' : 'pt-4'
+      className={`liquid-glass sticky top-0 z-50 w-full border-x-0 border-t-0 transition-all duration-300 ${
+        scrolled ? 'py-2' : 'py-3'
       }`}
     >
       <motion.nav
         aria-label="Primary navigation"
-        initial={prefersReduced ? false : { y: -14, opacity: 0 }}
+        initial={prefersReduced ? false : { y: -10, opacity: 0 }}
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className={`mx-auto flex items-center justify-between rounded-full border transition-all duration-300 ${
-          scrolled
-            ? 'max-w-[820px] border-white/[0.16] bg-[#0B0B0D]/90 px-3.5 py-1.5 shadow-[0_16px_48px_rgba(0,0,0,0.65)] backdrop-blur-md'
-            : 'max-w-[980px] border-white/[0.08] bg-[#111113]/85 px-4 py-2.5 shadow-[0_12px_36px_rgba(0,0,0,0.45)] backdrop-blur-md sm:px-5'
-        }`}
+        className="mx-auto flex max-w-6xl items-center justify-between px-4 sm:px-6"
       >
         <a
           href="#top"
@@ -153,10 +167,24 @@ export function Navbar({
 
           <button
             type="button"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            className="glass-pill flex h-8 w-8 items-center justify-center rounded-full text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F3EFE6]"
+          >
+            {theme === 'dark' ? (
+              <Sun className="h-3.5 w-3.5 text-amber-400" />
+            ) : (
+              <Moon className="h-3.5 w-3.5 text-[#3B82F6]" />
+            )}
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleSound}
             aria-label={soundEnabled ? 'Mute sound effects' : 'Enable sound effects'}
             title={soundEnabled ? 'Sound FX: On' : 'Sound FX: Muted'}
-            className="flex h-8 w-8 items-center justify-center rounded-full border border-white/[0.1] bg-white/[0.04] text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F3EFE6]"
+            className="glass-pill flex h-8 w-8 items-center justify-center rounded-full text-[#A1A1AA] transition-colors hover:border-white/25 hover:text-[#F3EFE6]"
           >
             {soundEnabled ? (
               <Volume2 className="h-3.5 w-3.5 text-[#3B82F6]" />
@@ -169,7 +197,7 @@ export function Navbar({
             type="button"
             onClick={onOpenResume}
             data-cursor="Open"
-            className="hidden items-center gap-1.5 rounded-full border border-white/[0.1] bg-white/[0.04] px-3 py-1.5 text-xs font-medium text-[#EAE6DF] transition-colors hover:border-white/25 sm:inline-flex"
+            className="glass-pill hidden items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-medium text-[#EAE6DF] transition-colors hover:border-white/25 sm:inline-flex"
           >
             <FileText className="h-3.5 w-3.5 text-[#3B82F6]" />
             <span>Resume</span>

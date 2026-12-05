@@ -19,10 +19,13 @@ interface DragOrb {
 }
 
 const DRAG_GRADIENTS = [
-  'radial-gradient(circle, var(--drag-color-1) 0%, transparent 68%)',
-  'radial-gradient(circle, var(--drag-color-2) 0%, transparent 68%)',
-  'radial-gradient(circle, var(--drag-color-3) 0%, transparent 68%)',
+  'radial-gradient(circle closest-side, var(--drag-color-1) 0%, transparent 100%)',
+  'radial-gradient(circle closest-side, var(--drag-color-2) 0%, transparent 100%)',
+  'radial-gradient(circle closest-side, var(--drag-color-3) 0%, transparent 100%)',
 ];
+
+const CURSOR_AURA_SIZE = 280;
+const CURSOR_AURA_OFFSET = CURSOR_AURA_SIZE / 2;
 
 /**
  * Cursor-following radial gradient backdrop with multi-color chromatic blooms on mouse drag.
@@ -39,8 +42,8 @@ export function AmbientGlow() {
   const lastSpawnRef = useRef(0);
   const orbIdRef = useRef(0);
 
-  const rawX = useMotionValue(-320);
-  const rawY = useMotionValue(-320);
+  const rawX = useMotionValue(-CURSOR_AURA_OFFSET);
+  const rawY = useMotionValue(-CURSOR_AURA_OFFSET);
 
   const x = useSpring(rawX, { stiffness: 130, damping: 26, mass: 0.8 });
   const y = useSpring(rawY, { stiffness: 130, damping: 26, mass: 0.8 });
@@ -74,15 +77,15 @@ export function AmbientGlow() {
       isDraggingRef.current = true;
       setIsDragging(true);
       scheduleIdle();
-      rawX.set(e.clientX - 320);
-      rawY.set(e.clientY - 320);
+      rawX.set(e.clientX - CURSOR_AURA_OFFSET);
+      rawY.set(e.clientY - CURSOR_AURA_OFFSET);
     };
 
     const handlePointerMove = (e: PointerEvent) => {
       if (e.pointerType !== 'mouse') return;
       scheduleIdle();
-      rawX.set(e.clientX - 320);
-      rawY.set(e.clientY - 320);
+      rawX.set(e.clientX - CURSOR_AURA_OFFSET);
+      rawY.set(e.clientY - CURSOR_AURA_OFFSET);
 
       if (isDraggingRef.current) {
         const now = performance.now();
@@ -91,8 +94,8 @@ export function AmbientGlow() {
           const id = ++orbIdRef.current;
           const nextOrb: DragOrb = {
             id,
-            x: e.clientX - 180,
-            y: e.clientY - 180,
+            x: e.clientX - 100,
+            y: e.clientY - 100,
             paletteIndex: id % DRAG_GRADIENTS.length,
           };
 
@@ -150,22 +153,22 @@ export function AmbientGlow() {
           <motion.div
             animate={
               isDragging
-                ? { scale: 1.18, opacity: 0.95 }
+                ? { scale: 1.08, opacity: 0.65 }
                 : isIdle
-                  ? { scale: [1, 1.15, 1], opacity: [0.55, 0.88, 0.55] }
-                  : { scale: 1, opacity: 0.72 }
+                  ? { scale: [1, 1.06, 1], opacity: [0.35, 0.55, 0.35] }
+                  : { scale: 1, opacity: 0.45 }
             }
             transition={
               isIdle && !isDragging
                 ? { duration: 4.4, repeat: Infinity, ease: 'easeInOut' }
                 : { duration: 0.3, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute left-0 top-0 h-[640px] w-[640px] rounded-full"
+            className="absolute left-0 top-0 h-[280px] w-[280px] rounded-full"
             style={{
               x,
               y,
               background:
-                'radial-gradient(circle at center, var(--accent-soft) 0%, transparent 65%)',
+                'radial-gradient(circle closest-side at center, var(--accent-soft) 0%, transparent 100%)',
             }}
           />
 
@@ -173,22 +176,22 @@ export function AmbientGlow() {
           <motion.div
             animate={
               isDragging
-                ? { scale: 1.28, opacity: 0.9 }
+                ? { scale: 1.12, opacity: 0.6 }
                 : isIdle
-                  ? { scale: [0.94, 1.18, 0.94], opacity: [0.4, 0.82, 0.4] }
-                  : { scale: 0.92, opacity: 0.45 }
+                  ? { scale: [0.96, 1.06, 0.96], opacity: [0.25, 0.48, 0.25] }
+                  : { scale: 0.96, opacity: 0.3 }
             }
             transition={
               isIdle && !isDragging
                 ? { duration: 5.2, repeat: Infinity, ease: 'easeInOut' }
                 : { duration: 0.35, ease: [0.22, 1, 0.36, 1] }
             }
-            className="absolute left-0 top-0 h-[640px] w-[640px] rounded-full"
+            className="absolute left-0 top-0 h-[280px] w-[280px] rounded-full"
             style={{
               x: trailX,
               y: trailY,
               background:
-                'radial-gradient(circle at 42% 45%, var(--drag-color-2) 0%, var(--drag-color-3) 38%, transparent 68%)',
+                'radial-gradient(circle closest-side at 45% 45%, var(--drag-color-2) 0%, var(--drag-color-3) 45%, transparent 100%)',
             }}
           />
 
@@ -197,11 +200,11 @@ export function AmbientGlow() {
             {dragOrbs.map((orb) => (
               <motion.div
                 key={orb.id}
-                initial={{ opacity: 0.85, scale: 0.65 }}
-                animate={{ opacity: 0, scale: 1.45 }}
+                initial={{ opacity: 0.65, scale: 0.65 }}
+                animate={{ opacity: 0, scale: 1.2 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.85, ease: 'easeOut' }}
-                className="absolute left-0 top-0 h-[360px] w-[360px] rounded-full"
+                className="absolute left-0 top-0 h-[200px] w-[200px] rounded-full"
                 style={{
                   x: orb.x,
                   y: orb.y,

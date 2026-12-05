@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { createPortal } from 'react-dom';
 import {
   AnimatePresence,
   motion,
@@ -60,7 +61,7 @@ function ProjectCard({
       tabIndex={0}
       role="button"
       aria-label={`Open technical case study for ${project.title}`}
-      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-black/[0.08] bg-[#F2EEE6] p-7 shadow-[0_12px_36px_rgba(0,0,0,0.05)] sm:p-9 ${
+      className={`group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-3xl border border-[var(--project-card-border)] bg-[var(--project-card-bg)] p-7 shadow-[0_12px_36px_rgba(0,0,0,0.08)] transition-colors hover:border-[#3B82F6]/35 sm:p-9 ${
         horizontal ? 'w-[540px] shrink-0' : 'w-full'
       }`}
     >
@@ -71,20 +72,20 @@ function ProjectCard({
 
       <div className="relative z-10 flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-medium text-[#86868B]">
+          <p className="text-xs font-medium text-[var(--project-card-desc)]">
             {project.role} · {project.year}
           </p>
-          <h3 className="mt-1.5 text-apple-h3 font-bold text-[#1D1D1F]">
+          <h3 className="mt-1.5 text-apple-h3 font-bold text-[var(--project-card-title)]">
             {project.title}
           </h3>
-          <p className="mt-2.5 text-sm leading-relaxed text-[#86868B]">
+          <p className="mt-2.5 text-sm leading-relaxed text-[var(--project-card-desc)]">
             {project.summary}
           </p>
         </div>
 
         <span
           aria-hidden="true"
-          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#1D1D1F] text-[#EAE6DF] transition-transform duration-300 group-hover:scale-105"
+          className="glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--project-card-title)] transition-transform duration-300 group-hover:scale-105"
         >
           <Plus className="h-4 w-4" />
         </span>
@@ -103,7 +104,7 @@ function ProjectCard({
           {project.tech.slice(0, 4).map((t) => (
             <span
               key={t}
-              className="rounded-full bg-[#EAE4D8] px-3 py-1 text-[11px] font-medium text-[#1D1D1F]/80"
+              className="rounded-full border border-[var(--project-card-border)] bg-[var(--glass-pill-bg)] px-3 py-1 text-[11px] font-medium text-[var(--project-card-title)]"
             >
               {t}
             </span>
@@ -196,6 +197,29 @@ export function ProjectsSection({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [selectedProject]);
 
+  useEffect(() => {
+    if (!selectedProject) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    const prevHtmlPaddingRight = document.documentElement.style.paddingRight;
+    const prevBodyPaddingRight = document.body.style.paddingRight;
+    const scrollbarWidth = window.innerWidth - document.documentElement.clientWidth;
+
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+    if (scrollbarWidth > 0) {
+      document.documentElement.style.paddingRight = `${scrollbarWidth}px`;
+      document.body.style.paddingRight = `${scrollbarWidth}px`;
+    }
+
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      document.documentElement.style.paddingRight = prevHtmlPaddingRight;
+      document.body.style.paddingRight = prevBodyPaddingRight;
+    };
+  }, [selectedProject]);
+
   const activeModalMedia =
     selectedProject?.gallery?.[activeGalleryIndex] ?? selectedProject?.media;
 
@@ -205,6 +229,14 @@ export function ProjectsSection({
       className="relative isolate bg-[#EAE4D8] py-28 text-[#1D1D1F] [contain:layout_paint] md:py-40"
     >
       <BackgroundParallaxLayer word="WORK" variant="light" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute left-1/2 top-28 h-[460px] w-[820px] -translate-x-1/2 rounded-full"
+        style={{
+          background:
+            'radial-gradient(ellipse at center, rgba(59, 130, 246, 0.08) 0%, transparent 70%)',
+        }}
+      />
 
       {/* Dedicated Un-Overlapping Section Header */}
       <div className="relative z-10 mx-auto mb-16 max-w-7xl px-6">
@@ -314,219 +346,237 @@ export function ProjectsSection({
         </div>
       </div>
 
-      {/* Engineering Deep-Dive Modal */}
-      <AnimatePresence>
-        {selectedProject && (
-          <motion.div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="apple-modal-title"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.22 }}
-            onClick={handleCloseModal}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-md sm:p-6"
-          >
-            <motion.div
-              data-lenis-prevent
-              initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 28 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative max-h-[88vh] w-full max-w-3xl overflow-y-auto overscroll-contain rounded-3xl bg-[#F3EFE6] p-6 text-[#1D1D1F] shadow-2xl sm:p-9"
-            >
-              {/* Modal Header */}
-              <div className="flex items-start justify-between gap-4">
-                <div>
-                  <p className="font-mono text-xs uppercase tracking-wider text-[#0071E3]">
-                    {selectedProject.year} · {selectedProject.role}
-                  </p>
-                  <h3
-                    id="apple-modal-title"
-                    className="mt-1.5 text-apple-h3 font-bold text-[#1D1D1F]"
-                  >
-                    {selectedProject.title}
-                  </h3>
-                </div>
-                <button
-                  ref={closeButtonRef}
-                  type="button"
-                  onClick={handleCloseModal}
-                  aria-label="Close project details"
-                  className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#EAE6DF] text-[#1D1D1F] transition-colors hover:bg-[#E5E5EA]"
+      {/* Engineering Deep-Dive Modal rendered via Portal to avoid transformed/contained ancestors */}
+      {typeof document !== 'undefined' &&
+        createPortal(
+          <AnimatePresence>
+            {selectedProject && (
+              <motion.div
+                role="dialog"
+                aria-modal="true"
+                aria-labelledby="apple-modal-title"
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.22 }}
+                onClick={handleCloseModal}
+                onWheel={(e) => e.stopPropagation()}
+                className="fixed inset-0 z-[9999] flex items-center justify-center overflow-y-auto bg-black/70 p-4 backdrop-blur-sm sm:p-6"
+              >
+                <motion.div
+                  data-lenis-prevent
+                  initial={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 18, scale: 0.96 }}
+                  animate={{ opacity: 1, y: 0, scale: 1 }}
+                  exit={prefersReduced ? { opacity: 0 } : { opacity: 0, y: 12, scale: 0.97 }}
+                  transition={{ type: 'spring', stiffness: 260, damping: 28 }}
+                  onClick={(e) => e.stopPropagation()}
+                  className="liquid-glass relative mx-auto my-auto max-h-[88vh] w-[92vw] max-w-5xl overflow-y-auto overscroll-contain rounded-2xl p-6 text-[var(--glass-text-primary)] shadow-2xl sm:p-8"
                 >
-                  <X className="h-4 w-4" />
-                </button>
-              </div>
-
-              {/* 1. Hero Preview + Conditional Action Buttons */}
-              <div className="mt-6">
-                <ProjectMockup
-                  kind={selectedProject.mockup}
-                  media={activeModalMedia}
-                  disableParallax
-                  interactive
-                />
-                {selectedProject.gallery && selectedProject.gallery.length > 1 && (
-                  <div className="mt-3 grid grid-cols-4 gap-2.5">
-                    {selectedProject.gallery.map((item, idx) => {
-                      const isSelected = idx === activeGalleryIndex;
-                      return (
-                        <button
-                          key={item.src}
-                          type="button"
-                          onClick={() => setActiveGalleryIndex(idx)}
-                          aria-label={`View ${item.alt}`}
-                          className={`overflow-hidden rounded-xl border transition-all ${
-                            isSelected
-                              ? 'border-[#0071E3] ring-2 ring-[#0071E3]/30'
-                              : 'border-black/10 opacity-70 hover:opacity-100'
-                          }`}
-                        >
-                          {item.type === 'video' ? (
-                            <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#1D1D1F] font-mono text-[10px] uppercase text-[#EAE6DF]">
-                              Play Video
-                            </div>
-                          ) : (
-                            <img
-                              src={item.src}
-                              alt={item.alt}
-                              className="aspect-[16/10] w-full object-cover"
-                            />
-                          )}
-                        </button>
-                      );
-                    })}
-                  </div>
-                )}
-
-                {(selectedProject.githubUrl || selectedProject.liveUrl) && (
-                  <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                    {selectedProject.liveUrl && (
-                      <a
-                        href={selectedProject.liveUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        data-cursor="Open"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-[#EAE6DF] hover:bg-[#0077ED]"
+                  {/* Modal Header */}
+                  <div className="flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-mono text-xs uppercase tracking-wider text-[#3B82F6]">
+                        {selectedProject.year} · {selectedProject.role}
+                      </p>
+                      <h3
+                        id="apple-modal-title"
+                        className="mt-1.5 text-apple-h3 font-bold text-[var(--glass-text-primary)]"
                       >
-                        <span>Live Demo</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
-                    )}
-                    {selectedProject.githubUrl && (
-                      <a
-                        href={selectedProject.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        data-cursor="Open"
-                        className="inline-flex items-center gap-1.5 rounded-full bg-[#EAE6DF] px-4 py-2 text-xs font-medium text-[#1D1D1F] hover:bg-[#E5E5EA]"
-                      >
-                        <Github className="h-3.5 w-3.5" />
-                        <span>View on GitHub</span>
-                      </a>
-                    )}
-                  </div>
-                )}
-              </div>
-
-              <p className="mt-6 text-base leading-relaxed text-[#1D1D1F]/85">
-                {selectedProject.description}
-              </p>
-
-              {/* 2. Key Metrics Strip */}
-              {selectedProject.metrics.length > 0 && (
-                <div className="mt-6 grid grid-cols-3 gap-3">
-                  {selectedProject.metrics.map((metric) => (
-                    <div key={metric.label} className="rounded-2xl bg-[#EAE6DF] p-4">
-                      <div className="font-mono text-[11px] uppercase text-[#86868B]">
-                        {metric.label}
-                      </div>
-                      <div className="mt-1 text-lg font-bold text-[#1D1D1F]">{metric.value}</div>
+                        {selectedProject.title}
+                      </h3>
                     </div>
-                  ))}
-                </div>
-              )}
-
-              {/* 3. System / Tech Architecture */}
-              {selectedProject.architecture && selectedProject.architecture.length > 0 && (
-                <div className="mt-7 rounded-2xl border border-black/[0.06] bg-[#EAE6DF] p-5">
-                  <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#1D1D1F]">
-                    <Layers className="h-4 w-4 text-[#0071E3]" />
-                    <span>System Architecture</span>
-                  </div>
-                  <ol className="space-y-2">
-                    {selectedProject.architecture.map((step, i) => (
-                      <li
-                        key={step}
-                        className="flex items-start gap-2.5 text-sm text-[#1D1D1F]/80"
-                      >
-                        <span className="font-mono text-xs font-semibold text-[#0071E3]">
-                          0{i + 1}
-                        </span>
-                        <span>{step}</span>
-                      </li>
-                    ))}
-                  </ol>
-                </div>
-              )}
-
-              {/* 4. "What Broke & How I Fixed It" Callout */}
-              {selectedProject.challenge && selectedProject.solution && (
-                <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
-                  <div className="rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-4">
-                    <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-700">
-                      <AlertTriangle className="h-3.5 w-3.5" />
-                      <span>What Broke</span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-[#1D1D1F]/80">
-                      {selectedProject.challenge}
-                    </p>
-                  </div>
-                  <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4">
-                    <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-700">
-                      <CheckCircle2 className="h-3.5 w-3.5" />
-                      <span>How I Fixed It</span>
-                    </div>
-                    <p className="text-xs leading-relaxed text-[#1D1D1F]/80">
-                      {selectedProject.solution}
-                    </p>
-                  </div>
-                </div>
-              )}
-
-              {/* Highlights */}
-              {selectedProject.highlights.length > 0 && (
-                <ul className="mt-6 space-y-2.5">
-                  {selectedProject.highlights.map((item) => (
-                    <li
-                      key={item}
-                      className="flex items-start gap-2.5 text-sm leading-relaxed text-[#1D1D1F]/75"
+                    <button
+                      ref={closeButtonRef}
+                      type="button"
+                      onClick={handleCloseModal}
+                      aria-label="Close project details"
+                      className="glass-pill flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-[var(--glass-text-primary)] transition-colors"
                     >
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0071E3]" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+                      <X className="h-4 w-4" />
+                    </button>
+                  </div>
 
-              {/* Tech Stack Pills */}
-              <div className="mt-7 flex flex-wrap gap-1.5 border-t border-black/[0.06] pt-5">
-                {selectedProject.tech.map((tag) => (
-                  <span
-                    key={tag}
-                    className="rounded-full bg-[#EAE6DF] px-3 py-1 text-[11px] font-medium text-[#1D1D1F]/75"
-                  >
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </motion.div>
-          </motion.div>
+                  {/* Landscape 2-Column Overview: Media Preview (Left) + Summary/Metrics/Stack (Right) */}
+                  <div className="mt-6 grid grid-cols-1 gap-6 md:grid-cols-12 md:items-start">
+                    {/* Left Column: Media Preview, Gallery & Links */}
+                    <div className="md:col-span-7">
+                      <ProjectMockup
+                        kind={selectedProject.mockup}
+                        media={activeModalMedia}
+                        disableParallax
+                        interactive
+                      />
+                      {selectedProject.gallery && selectedProject.gallery.length > 1 && (
+                        <div className="mt-3 grid grid-cols-4 gap-2.5">
+                          {selectedProject.gallery.map((item, idx) => {
+                            const isSelected = idx === activeGalleryIndex;
+                            return (
+                              <button
+                                key={item.src}
+                                type="button"
+                                onClick={() => setActiveGalleryIndex(idx)}
+                                aria-label={`View ${item.alt}`}
+                                className={`overflow-hidden rounded-xl border transition-all ${
+                                  isSelected
+                                    ? 'border-[#0071E3] ring-2 ring-[#0071E3]/30'
+                                    : 'border-black/10 opacity-70 hover:opacity-100'
+                                }`}
+                              >
+                                {item.type === 'video' ? (
+                                  <div className="flex aspect-[16/10] w-full items-center justify-center bg-[#1D1D1F] font-mono text-[10px] uppercase text-[#EAE6DF]">
+                                    Play Video
+                                  </div>
+                                ) : (
+                                  <img
+                                    src={item.src}
+                                    alt={item.alt}
+                                    className="aspect-[16/10] w-full object-cover"
+                                  />
+                                )}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+
+                      {(selectedProject.githubUrl || selectedProject.liveUrl) && (
+                        <div className="mt-4 flex flex-wrap items-center gap-2.5">
+                          {selectedProject.liveUrl && (
+                            <a
+                              href={selectedProject.liveUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              data-cursor="Open"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-[#0071E3] px-4 py-2 text-xs font-medium text-[#EAE6DF] hover:bg-[#0077ED]"
+                            >
+                              <span>Live Demo</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          )}
+                          {selectedProject.githubUrl && (
+                            <a
+                              href={selectedProject.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              data-cursor="Open"
+                              className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[var(--glass-text-primary)]"
+                            >
+                              <Github className="h-3.5 w-3.5" />
+                              <span>View on GitHub</span>
+                            </a>
+                          )}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Right Column: Summary, Key Metrics & Stack */}
+                    <div className="space-y-5 md:col-span-5">
+                      <p className="text-sm leading-relaxed text-[var(--glass-text-secondary)] sm:text-[15px]">
+                        {selectedProject.description}
+                      </p>
+
+                      {selectedProject.metrics.length > 0 && (
+                        <div className="grid grid-cols-3 gap-2.5 md:grid-cols-2 lg:grid-cols-3">
+                          {selectedProject.metrics.map((metric) => (
+                            <div
+                              key={metric.label}
+                              className="rounded-xl border border-[var(--glass-pill-border)] bg-[var(--glass-pill-bg)] p-3"
+                            >
+                              <div className="font-mono text-[10px] uppercase text-[var(--glass-text-secondary)]">
+                                {metric.label}
+                              </div>
+                              <div className="mt-1 text-base font-bold text-[var(--glass-text-primary)]">
+                                {metric.value}
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      )}
+
+                      <div className="flex flex-wrap gap-1.5 border-t border-[var(--glass-pill-border)] pt-4">
+                        {selectedProject.tech.map((tag) => (
+                          <span
+                            key={tag}
+                            className="rounded-full border border-[var(--glass-pill-border)] bg-[var(--glass-pill-bg)] px-3 py-1 text-[11px] font-medium text-[var(--glass-text-primary)]"
+                          >
+                            {tag}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Secondary Details: Architecture, Challenge/Solution & Highlights */}
+                  {(selectedProject.architecture?.length ||
+                    (selectedProject.challenge && selectedProject.solution) ||
+                    selectedProject.highlights.length > 0) && (
+                    <div className="mt-6 space-y-5 border-t border-[var(--glass-pill-border)] pt-6">
+                      {selectedProject.architecture && selectedProject.architecture.length > 0 && (
+                        <div className="rounded-2xl border border-[var(--glass-pill-border)] bg-[var(--glass-pill-bg)] p-5">
+                          <div className="mb-3 flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[var(--glass-text-primary)]">
+                            <Layers className="h-4 w-4 text-[#3B82F6]" />
+                            <span>System Architecture</span>
+                          </div>
+                          <ol className="grid grid-cols-1 gap-2 sm:grid-cols-2">
+                            {selectedProject.architecture.map((step, i) => (
+                              <li
+                                key={step}
+                                className="flex items-start gap-2.5 text-sm text-[var(--glass-text-secondary)]"
+                              >
+                                <span className="font-mono text-xs font-semibold text-[#3B82F6]">
+                                  0{i + 1}
+                                </span>
+                                <span>{step}</span>
+                              </li>
+                            ))}
+                          </ol>
+                        </div>
+                      )}
+
+                      {selectedProject.challenge && selectedProject.solution && (
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                          <div className="rounded-2xl border border-amber-500/20 bg-amber-500/[0.06] p-4">
+                            <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-amber-500">
+                              <AlertTriangle className="h-3.5 w-3.5" />
+                              <span>What Broke</span>
+                            </div>
+                            <p className="text-xs leading-relaxed text-[var(--glass-text-secondary)]">
+                              {selectedProject.challenge}
+                            </p>
+                          </div>
+                          <div className="rounded-2xl border border-emerald-500/20 bg-emerald-500/[0.06] p-4">
+                            <div className="mb-1.5 flex items-center gap-1.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-emerald-500">
+                              <CheckCircle2 className="h-3.5 w-3.5" />
+                              <span>How I Fixed It</span>
+                            </div>
+                            <p className="text-xs leading-relaxed text-[var(--glass-text-secondary)]">
+                              {selectedProject.solution}
+                            </p>
+                          </div>
+                        </div>
+                      )}
+
+                      {selectedProject.highlights.length > 0 && (
+                        <ul className="space-y-2">
+                          {selectedProject.highlights.map((item) => (
+                            <li
+                              key={item}
+                              className="flex items-start gap-2.5 text-sm leading-relaxed text-[var(--glass-text-secondary)]"
+                            >
+                              <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-[#3B82F6]" />
+                              <span>{item}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </div>
+                  )}
+                </motion.div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body,
         )}
-      </AnimatePresence>
     </section>
   );
 }
